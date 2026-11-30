@@ -2752,6 +2752,16 @@
 <td>Die Markierungen, die das Spiel auf den eigenen Lackierungen des Flugzeugs nicht zeichnen soll, weil ihre Texturen sie schon malen, z. B. <code>["LeftText", "RightText"]</code>. Dieselben Namen wie bei einer Lackierung, siehe <a href="../airplanes/#hiding-the-games-markings">Markierungen des Spiels ausblenden</a>. Ohne ihn wird jede Markierung gezeigt, die einen <a href="#marking-points">Markierungspunkt</a> hat.</td>
 </tr>
 <tr>
+<td><code>MarkingImages</code></td>
+<td>nein</td>
+<td>Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen des Flugzeugs, im eigenen Ordner des Flugzeugs. Dieselben Einträge wie bei einer Lackierung, siehe <a href="../airplanes/#your-own-marking-images">Eigene Markierungsbilder</a>.</td>
+</tr>
+<tr>
+<td><code>SquadronCode</code>, <code>PlaneLetter</code>, <code>SerialNumber</code></td>
+<td>nein</td>
+<td>Feste Texte, die auf den eigenen Lackierungen des Flugzeugs statt der vom Spiel ausgedachten gezeigt werden. Wie bei einer Lackierung, siehe <a href="../airplanes/#your-own-squadron-code-letter-and-serial-number">Eigener Staffelcode, Buchstabe und eigene Seriennummer</a>.</td>
+</tr>
+<tr>
 <td><code>PropellerDirection</code></td>
 <td>nein</td>
 <td>Die Drehrichtung der Propeller, vom Pilotensitz aus gesehen. <code>"CounterClockwise"</code> dreht sie gegen den Uhrzeigersinn; jeder andere Wert oder gar keiner dreht sie im Uhrzeigersinn. Sie wird nicht vom Vorbild übernommen.</td>
@@ -2920,7 +2930,7 @@
 <li><strong>Nur die Effekte des Vorbilds.</strong> Die Punkte verschieben Effekte; sie können keinen hinzufügen. Ein neues Flugzeug hat genau die Effekte des Flugzeugs, auf dem es basiert: einen Abgasstrahl nur, wenn es auf <code>meteor</code> oder <code>vampire</code> basiert, Flügelspuren nur, wenn das Vorbild welche hat. Wähle <code>BasedOn</code> danach aus.</li>
 </ul>
 <h2 id="marking-points">Markierungspunkte</h2>
-<p>Ein neues Flugzeug trägt die Markierungs-Decals des Flugzeugs, auf dem es basiert, in dessen Stil, Größen und Farben: die Staffelkennung, den eigenen Buchstaben des Flugzeugs, die Kokarden, den Seitenleitwerksstreifen und die Seriennummer. Das Spiel kann nicht wissen, wohin sie auf deinem Modell gehören, deshalb zeigt es eine Markierung nur dort, wo dein Modell eine Stelle dafür nennt. Setze für jede gewünschte Markierung einen leeren Knoten (ohne Mesh) in dein Modell und nenne ihn <code>Marking-&lt;Seite&gt;-&lt;Platz&gt;</code>, zum Beispiel <code>Marking-Port-Image</code>. Jeder Punkt ist optional: Eine Markierung ohne Punkt wird nicht gezeigt, und ein Modell ganz ohne Markierungspunkte zeigt keine Markierungen. Die Markierungen stattdessen in die Textur zu malen geht weiterhin.</p>
+<p>Ein neues Flugzeug trägt die Markierungs-Decals des Flugzeugs, auf dem es basiert, in dessen Stil, Größen und Farben: die Staffelkennung, den eigenen Buchstaben des Flugzeugs, die Kokarden, den Seitenleitwerksstreifen und die Seriennummer. Das Spiel kann nicht wissen, wohin sie auf deinem Modell gehören, deshalb zeigt es eine Markierung nur dort, wo dein Modell eine Stelle dafür nennt. Setze für jede gewünschte Markierung einen leeren Knoten (ohne Mesh) in dein Modell und nenne ihn <code>Marking-&lt;Seite&gt;-&lt;Platz&gt;</code>, zum Beispiel <code>Marking-Port-Fuselage</code>. Jeder Punkt ist optional: Eine Markierung ohne Punkt wird nicht gezeigt, und ein Modell ganz ohne Markierungspunkte zeigt keine Markierungen. Die Markierungen stattdessen in die Textur zu malen geht weiterhin.</p>
 <table>
 <thead>
 <tr>
@@ -2934,7 +2944,7 @@
 <td>Die Staffelkennung, der Teil der Kennung vor dem <code>-</code> (<code>U5</code> von <code>U5-G</code>).</td>
 </tr>
 <tr>
-<td><code>Image</code></td>
+<td><code>Fuselage</code></td>
 <td>Die Kokarde am Rumpf.</td>
 </tr>
 <tr>
@@ -2943,7 +2953,7 @@
 </tr>
 <tr>
 <td><code>Nose</code></td>
-<td>Bei einem neuen Flugzeug vorerst nichts: Nasenbilder gehören zur Lackierung eines Flugzeugs des Spiels, nicht zum Vorbild. Male Nasenbilder in deine Textur.</td>
+<td>Nichts, solange du unter <code>MarkingImages</code> kein Bild dafür angibst: Nasenbilder gehören zur Lackierung eines Flugzeugs des Spiels, nicht zum Vorbild. Oder male das Nasenbild in deine Textur.</td>
 </tr>
 <tr>
 <td><code>Wing</code></td>

@@ -2752,6 +2752,16 @@
 <td>The markings the game should not draw on the airplane's own skins, because their textures already paint them, e.g. <code>["LeftText", "RightText"]</code>. Same names as for a skin, see <a href="../airplanes/#hiding-the-games-markings">Hiding the game's markings</a>. Without it, every marking that has a <a href="#marking-points">marking point</a> is shown.</td>
 </tr>
 <tr>
+<td><code>MarkingImages</code></td>
+<td>no</td>
+<td>Pictures of your own for the airplane's roundels, nose art and fin flash, in the airplane's own folder. Same entries as for a skin, see <a href="../airplanes/#your-own-marking-images">Your own marking images</a>.</td>
+</tr>
+<tr>
+<td><code>SquadronCode</code>, <code>PlaneLetter</code>, <code>SerialNumber</code></td>
+<td>no</td>
+<td>Fixed texts to show on the airplane's own skins instead of the ones the game makes up. Same as for a skin, see <a href="../airplanes/#your-own-squadron-code-letter-and-serial-number">Your own squadron code, letter and serial number</a>.</td>
+</tr>
+<tr>
 <td><code>PropellerDirection</code></td>
 <td>no</td>
 <td>The way the propellers turn, as seen from the pilot's seat. <code>"CounterClockwise"</code> turns them counter-clockwise; any other value, or none, turns them clockwise. It is not taken from the based-on airplane.</td>
@@ -2920,7 +2930,7 @@
 <li><strong>Only the based-on airplane's effects.</strong> The points move effects; they cannot add one. A new airplane has exactly the effects of the airplane it is based on: jet exhaust only when it is based on <code>meteor</code> or <code>vampire</code>, wing trails only when the based-on airplane has them. Choose <code>BasedOn</code> with this in mind.</li>
 </ul>
 <h2 id="marking-points">Marking points</h2>
-<p>A new airplane carries the marking decals of the airplane it is based on, in that airplane's style, sizes and colours: the squadron code, the airplane's own letter, the roundels, the fin flash and the serial number. The game cannot know where they belong on your model, so it shows a marking only where your model names a spot for it. Put an empty node (no mesh) in your model for each marking you want and name it <code>Marking-&lt;side&gt;-&lt;slot&gt;</code>, for example <code>Marking-Port-Image</code>. Every point is optional: a marking without a point is not shown, and a model without any marking point shows no markings at all. Painting the markings into your texture instead still works.</p>
+<p>A new airplane carries the marking decals of the airplane it is based on, in that airplane's style, sizes and colours: the squadron code, the airplane's own letter, the roundels, the fin flash and the serial number. The game cannot know where they belong on your model, so it shows a marking only where your model names a spot for it. Put an empty node (no mesh) in your model for each marking you want and name it <code>Marking-&lt;side&gt;-&lt;slot&gt;</code>, for example <code>Marking-Port-Fuselage</code>. Every point is optional: a marking without a point is not shown, and a model without any marking point shows no markings at all. Painting the markings into your texture instead still works.</p>
 <table>
 <thead>
 <tr>
@@ -2934,7 +2944,7 @@
 <td>The squadron code, the part of the designation before the <code>-</code> (<code>U5</code> of <code>U5-G</code>).</td>
 </tr>
 <tr>
-<td><code>Image</code></td>
+<td><code>Fuselage</code></td>
 <td>The roundel on the fuselage.</td>
 </tr>
 <tr>
@@ -2943,7 +2953,7 @@
 </tr>
 <tr>
 <td><code>Nose</code></td>
-<td>Nothing on a new airplane yet: nose art comes from the skin of a built-in airplane, not from the based-on airplane. Paint nose art into your texture.</td>
+<td>Nothing unless you give a picture for it under <code>MarkingImages</code>: nose art comes from the skin of a built-in airplane, not from the based-on airplane. Or paint nose art into your texture.</td>
 </tr>
 <tr>
 <td><code>Wing</code></td>

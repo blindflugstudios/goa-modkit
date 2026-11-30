@@ -1893,6 +1893,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#your-own-marking-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eigene Markierungsbilder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-own-squadron-code-letter-and-serial-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eigener Staffelcode, Buchstabe und eigene Seriennummer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-a-skin-is-skipped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2580,6 +2602,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#your-own-marking-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eigene Markierungsbilder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-own-squadron-code-letter-and-serial-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eigener Staffelcode, Buchstabe und eigene Seriennummer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-a-skin-is-skipped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2797,6 +2841,16 @@
 <td>nein</td>
 <td>Die Markierungen, die das Spiel auf deiner Lackierung nicht zeichnen soll, weil deine Textur sie schon malt. Siehe <a href="#hiding-the-games-markings">Markierungen des Spiels ausblenden</a>. Ohne ihn werden alle Markierungen gezeigt.</td>
 </tr>
+<tr>
+<td><code>MarkingImages</code></td>
+<td>nein</td>
+<td>Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen. Siehe <a href="#your-own-marking-images">Eigene Markierungsbilder</a>.</td>
+</tr>
+<tr>
+<td><code>SquadronCode</code>, <code>PlaneLetter</code>, <code>SerialNumber</code></td>
+<td>nein</td>
+<td>Feste Texte, die statt Staffelcode, Flugzeugbuchstabe und Seriennummer des Spiels gezeigt werden. Siehe <a href="#your-own-squadron-code-letter-and-serial-number">Eigener Staffelcode, Buchstabe und eigene Seriennummer</a>.</td>
+</tr>
 </tbody>
 </table>
 <div class="admonition warning">
@@ -2828,8 +2882,8 @@
 <td>Der Staffelcode, der Teil der Kennung vor dem <code>-</code> (<code>U5</code> von <code>U5-G</code>).</td>
 </tr>
 <tr>
-<td><code>Image</code></td>
-<td>Das Decal-Bild: die Kokarde am Rumpf.</td>
+<td><code>Fuselage</code></td>
+<td>Die Kokarde am Rumpf.</td>
 </tr>
 <tr>
 <td><code>RightText</code></td>
@@ -2857,7 +2911,98 @@
 </tr>
 </tbody>
 </table>
-<p>Jeder Name blendet die Markierung auf beiden Seiten des Flugzeugs aus, Backbord und Steuerbord zusammen; eine Seite allein lässt sich nicht ausblenden. Groß- und Kleinschreibung spielen keine Rolle. Ein Name, der nicht in dieser Liste steht, wird übersprungen, mit einer Warnung im <a href="../../start/troubleshooting/#find-the-playerlog">Log</a>. Ein <a href="../new-airplanes/">neues Flugzeug</a> nimmt denselben Schlüssel in seinem Eintrag unter <code>Airplanes</code> an, für die Lackierungen in seinem eigenen Ordner.</p>
+<p>Jeder Name blendet die Markierung auf beiden Seiten des Flugzeugs aus, Backbord und Steuerbord zusammen; eine Seite allein lässt sich nicht ausblenden. Groß- und Kleinschreibung spielen keine Rolle. Ein Name, der nicht in dieser Liste steht, wird übersprungen, mit einer Warnung im <a href="../../start/troubleshooting/#find-the-playerlog">Log</a>. Ein <a href="../new-airplanes/">neues Flugzeug</a> nimmt denselben Schlüssel in seinem Eintrag unter <code>Airplanes</code> an, für die Lackierungen in seinem eigenen Ordner; dort nimmt es auch <code>MarkingImages</code>, <code>SquadronCode</code>, <code>PlaneLetter</code> und <code>SerialNumber</code> an.</p>
+<h3 id="your-own-marking-images">Eigene Markierungsbilder</h3>
+<p>Das Spiel zeichnet die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen als Decals auf das Flugzeug, nicht als Teil deiner Textur. Eine Lackierung kann das Bild jeder dieser Markierungen mit <code>MarkingImages</code> gegen ein eigenes Bild tauschen. Jeder Eintrag nennt eine Markierung und die Bilddatei dafür:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Skins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"DesertRat"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spitfire"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"MarkingImages"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Fuselage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"desert_roundel.png"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"Wing"</span><span class="p">:</span><span class="w"> </span><span class="s2">"desert_roundel.png"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"UnderWing"</span><span class="p">:</span><span class="w"> </span><span class="s2">"desert_roundel_under.png"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"FinFlash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"desert_flash.png"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"Nose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shark_mouth.png"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Markierung</th>
+<th>Was sie ersetzt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Fuselage</code></td>
+<td>Die Kokarde am Rumpf.</td>
+</tr>
+<tr>
+<td><code>Nose</code></td>
+<td>Die Nose-Art, auf beiden Seiten.</td>
+</tr>
+<tr>
+<td><code>Wing</code></td>
+<td>Die Kokarde oben auf dem Flügel.</td>
+</tr>
+<tr>
+<td><code>UnderWing</code></td>
+<td>Die Kokarde unter dem Flügel.</td>
+</tr>
+<tr>
+<td><code>FinFlash</code></td>
+<td>Der Streifen am Seitenleitwerk. Der linke Bildrand zeigt zur Nase.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Das Bild liegt wie deine Texturen im Ordner <code>Airplanes/</code>, wenn du magst in einem Unterordner. Das Spiel findet es allein am Dateinamen, Groß- und Kleinschreibung spielen keine Rolle, und eine Datei darf für mehrere Markierungen dienen. Bei einem <a href="../new-airplanes/">neuen Flugzeug</a> liegt es im eigenen Ordner des Flugzeugs.</li>
+<li>Nimm ein PNG mit transparentem Hintergrund: Auf dem Flugzeug erscheint nur die Form. Ein JPEG hat keine Transparenz und erscheint als ausgefülltes Rechteck. Der Rand einer Form wird dort geschnitten, wo das Bild halb durchsichtig ist; ein sehr schwacher Schimmer verschwindet also, und ein weicher Rand wird scharf.</li>
+<li>Das Bild wird ganz gezeichnet, in der Größe und an der Stelle, die das Flugzeug für diese Markierung vorgibt. Zeichne es also in der Form der eingebauten: rund für die Kokarden, quadratisch für die Nose-Art. Es gelten dieselben Grenzen wie für Texturen (4096 × 4096 Pixel, 10 MB).</li>
+<li>Eine Markierung, die du weglässt, behält das Bild des Spiels. Malt deine Textur sie stattdessen, blende sie mit <code>HiddenMarkings</code> aus.</li>
+<li>Nur diese fünf Markierungen nehmen ein Bild an. Staffelcode, Buchstabe und Seriennummer sind Text: siehe nächster Abschnitt.</li>
+<li>Ein Name, der keine der fünf ist, oder eine Datei, die der Ordner nicht enthält, wird mit einer Warnung im <a href="../../start/troubleshooting/#find-the-playerlog">Log</a> übersprungen, und das Bild des Spiels bleibt.</li>
+</ul>
+<h3 id="your-own-squadron-code-letter-and-serial-number">Eigener Staffelcode, Buchstabe und eigene Seriennummer</h3>
+<p>Das Spiel denkt sich für jedes Flugzeug einen Staffelcode, einen Buchstaben und eine Seriennummer aus. Eine Lackierung kann stattdessen eigene Texte zeigen:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Skins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"DesertRat"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spitfire"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"SquadronCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"XR"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"PlaneLetter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Q"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"SerialNumber"</span><span class="p">:</span><span class="w"> </span><span class="s2">"P7350"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Was er ersetzt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SquadronCode</code></td>
+<td>Der Staffelcode, der Teil der Kennung vor dem <code>-</code> (<code>XR</code> von <code>XR-Q</code>).</td>
+</tr>
+<tr>
+<td><code>PlaneLetter</code></td>
+<td>Der eigene Buchstabe des Flugzeugs, der Teil nach dem <code>-</code> (<code>Q</code> von <code>XR-Q</code>).</td>
+</tr>
+<tr>
+<td><code>SerialNumber</code></td>
+<td>Die Seriennummer, z. B. <code>P7350</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Jeder Schlüssel, der in der Datei steht, ersetzt den Text des Spiels auf beiden Seiten, für jedes Flugzeug in dieser Lackierung. Ein Schlüssel, den du weglässt, behält den Text des Spiels, und <code>""</code> zeigt nichts. Ein Text von dir erscheint auch auf einem Flugzeug, das keinen eigenen Code oder Buchstaben hat, aber nicht, wenn <code>HiddenMarkings</code> diese Markierung ausblendet. Es ändert sich nur, was auf dem Flugzeug gezeichnet wird: Kennung und Seriennummer, die das Spiel dem Flugzeug gibt, bleiben in den Menüs und im Spielstand, wie sie sind. Nimm Großbuchstaben und Ziffern: Die Schrift des Spiels hat keine anderen, und ein fehlendes Zeichen wird weggelassen.</p>
 <h3 id="when-a-skin-is-skipped">Wann eine Lackierung übersprungen wird</h3>
 <p>Eine Lackierung wird weggelassen, mit einer Warnung im <a href="../../start/troubleshooting/#find-the-playerlog">Log</a>, wenn:</p>
 <ul>

@@ -1893,6 +1893,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#your-own-marking-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own marking images
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-own-squadron-code-letter-and-serial-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own squadron code, letter and serial number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-a-skin-is-skipped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2580,6 +2602,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#your-own-marking-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own marking images
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-own-squadron-code-letter-and-serial-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own squadron code, letter and serial number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-a-skin-is-skipped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2797,6 +2841,16 @@
 <td>no</td>
 <td>The markings the game should not draw on your skin, because your texture already paints them. See <a href="#hiding-the-games-markings">Hiding the game's markings</a>. Without it, every marking is shown.</td>
 </tr>
+<tr>
+<td><code>MarkingImages</code></td>
+<td>no</td>
+<td>Pictures of your own for the roundels, the nose art and the fin flash. See <a href="#your-own-marking-images">Your own marking images</a>.</td>
+</tr>
+<tr>
+<td><code>SquadronCode</code>, <code>PlaneLetter</code>, <code>SerialNumber</code></td>
+<td>no</td>
+<td>Fixed texts to show instead of the squadron code, airplane letter and serial number the game makes up. See <a href="#your-own-squadron-code-letter-and-serial-number">Your own squadron code, letter and serial number</a>.</td>
+</tr>
 </tbody>
 </table>
 <div class="admonition warning">
@@ -2828,8 +2882,8 @@
 <td>The squadron code, the part of the designation before the <code>-</code> (<code>U5</code> of <code>U5-G</code>).</td>
 </tr>
 <tr>
-<td><code>Image</code></td>
-<td>The decal image: the roundel on the fuselage.</td>
+<td><code>Fuselage</code></td>
+<td>The roundel on the fuselage.</td>
 </tr>
 <tr>
 <td><code>RightText</code></td>
@@ -2857,7 +2911,98 @@
 </tr>
 </tbody>
 </table>
-<p>Every name hides that marking on both sides of the airplane, port and starboard together; one side cannot be hidden alone. Upper and lower case do not matter. A name that is not in this list is skipped, with a warning in the <a href="../../start/troubleshooting/#find-the-playerlog">log</a>. A <a href="../new-airplanes/">new airplane</a> takes the same key in its <code>Airplanes</code> entry, for the skins in its own folder.</p>
+<p>Every name hides that marking on both sides of the airplane, port and starboard together; one side cannot be hidden alone. Upper and lower case do not matter. A name that is not in this list is skipped, with a warning in the <a href="../../start/troubleshooting/#find-the-playerlog">log</a>. A <a href="../new-airplanes/">new airplane</a> takes the same key in its <code>Airplanes</code> entry, for the skins in its own folder; it takes <code>MarkingImages</code>, <code>SquadronCode</code>, <code>PlaneLetter</code> and <code>SerialNumber</code> there too.</p>
+<h3 id="your-own-marking-images">Your own marking images</h3>
+<p>The game draws the roundels, the nose art and the fin flash as decals on the airplane, not as part of your texture. A skin can swap the picture of each of these for an image of its own with <code>MarkingImages</code>. Each entry names a marking and the picture file for it:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Skins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"DesertRat"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spitfire"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"MarkingImages"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Fuselage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"desert_roundel.png"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"Wing"</span><span class="p">:</span><span class="w"> </span><span class="s2">"desert_roundel.png"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"UnderWing"</span><span class="p">:</span><span class="w"> </span><span class="s2">"desert_roundel_under.png"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"FinFlash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"desert_flash.png"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"Nose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shark_mouth.png"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Marking</th>
+<th>What it replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Fuselage</code></td>
+<td>The roundel on the fuselage.</td>
+</tr>
+<tr>
+<td><code>Nose</code></td>
+<td>The nose art, on both sides.</td>
+</tr>
+<tr>
+<td><code>Wing</code></td>
+<td>The roundel on top of the wing.</td>
+</tr>
+<tr>
+<td><code>UnderWing</code></td>
+<td>The roundel under the wing.</td>
+</tr>
+<tr>
+<td><code>FinFlash</code></td>
+<td>The fin flash on the tail fin. The picture's left edge points towards the nose.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The picture lies in the <code>Airplanes/</code> folder like your textures, in a subfolder if you like. The game finds it by its file name alone, capitalisation does not matter, and one file may serve several markings. For a <a href="../new-airplanes/">new airplane</a> it lies in the airplane's own folder.</li>
+<li>Use a PNG with a transparent background: only the shape shows on the airplane. A JPEG has no transparency and shows as a solid rectangle. The edge of a shape is cut where the picture is half transparent, so a very faint glow disappears and a soft edge turns sharp.</li>
+<li>The picture is drawn whole, at the size and place the airplane gives that marking, so draw it with the shape of the built-in one: round for the roundels, square for the nose art. The same limits as for textures apply (4096 × 4096 pixels, 10 MB).</li>
+<li>A marking you leave out keeps the game's own picture. If your texture paints it instead, hide it with <code>HiddenMarkings</code>.</li>
+<li>Only these five markings take a picture. The squadron code, the airplane's letter and the serial number are text: see the next section.</li>
+<li>A name that is not one of the five, or a file the folder does not hold, is skipped with a warning in the <a href="../../start/troubleshooting/#find-the-playerlog">log</a>, and the game's own picture stays.</li>
+</ul>
+<h3 id="your-own-squadron-code-letter-and-serial-number">Your own squadron code, letter and serial number</h3>
+<p>The game makes up a squadron code, an airplane letter and a serial number for every airplane. A skin can show texts of its own instead:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Skins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"DesertRat"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spitfire"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"SquadronCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"XR"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"PlaneLetter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Q"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"SerialNumber"</span><span class="p">:</span><span class="w"> </span><span class="s2">"P7350"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SquadronCode</code></td>
+<td>The squadron code, the part of the designation before the <code>-</code> (<code>XR</code> of <code>XR-Q</code>).</td>
+</tr>
+<tr>
+<td><code>PlaneLetter</code></td>
+<td>The airplane's own letter, the part after the <code>-</code> (<code>Q</code> of <code>XR-Q</code>).</td>
+</tr>
+<tr>
+<td><code>SerialNumber</code></td>
+<td>The serial number, e.g. <code>P7350</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Each key that is in the file replaces the game's text on both sides, for every airplane painted in this skin. A key you leave out keeps the game's own text, and <code>""</code> shows nothing. A text of yours shows even on an airplane that has no code or letter of its own, but not when <code>HiddenMarkings</code> hides that marking. Only what is drawn on the airplane changes: the designation and the serial number the game gives the airplane stay as they are in the menus and in the save. Use capital letters and digits: the game's lettering has no others, and a character it lacks is left out.</p>
 <h3 id="when-a-skin-is-skipped">When a skin is skipped</h3>
 <p>A skin is left out, with a warning in the <a href="../../start/troubleshooting/#find-the-playerlog">log</a>, when:</p>
 <ul>
