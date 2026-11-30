@@ -56,6 +56,8 @@ Neue Flugzeuge stehen unter `Airplanes` in der `Airplanes/config.json` der Mod, 
 | `Stats` | nein | Werte, die vom Vorbild abweichen, mit den Spaltennamen der Flugzeugtabelle des Spiels als Schlüssel (`Health`, `Crew`, `Fuel Capacity`, ...). Die Werte sind Text: `"Health": "90"`, `"Crew": "Pilot,Gunner"`. |
 | `CrewSlots` | nein | Wo der Platz jedes Besatzungsmitglieds auf der Zeichnung liegt, in Besatzungsreihenfolge, als `[x, y]`-Anteile der Zeichnung: `[0, 0]` ist die Ecke unten links, `[1, 1]` die oben rechts. Plätze, die du weglässt, werden in der Mitte verteilt. |
 | `HiddenMarkings` | nein | Die Markierungen, die das Spiel auf den eigenen Lackierungen des Flugzeugs nicht zeichnen soll, weil ihre Texturen sie schon malen, z. B. `["LeftText", "RightText"]`. Dieselben Namen wie bei einer Lackierung, siehe [Markierungen des Spiels ausblenden](airplanes.md#hiding-the-games-markings). Ohne ihn wird jede Markierung gezeigt, die einen [Markierungspunkt](#marking-points) hat. |
+| `MarkingImages` | nein | Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen des Flugzeugs, im eigenen Ordner des Flugzeugs. Dieselben Einträge wie bei einer Lackierung, siehe [Eigene Markierungsbilder](airplanes.md#your-own-marking-images). |
+| `SquadronCode`, `PlaneLetter`, `SerialNumber` | nein | Feste Texte, die auf den eigenen Lackierungen des Flugzeugs statt der vom Spiel ausgedachten gezeigt werden. Wie bei einer Lackierung, siehe [Eigener Staffelcode, Buchstabe und eigene Seriennummer](airplanes.md#your-own-squadron-code-letter-and-serial-number). |
 | `PropellerDirection` | nein | Die Drehrichtung der Propeller, vom Pilotensitz aus gesehen. `"CounterClockwise"` dreht sie gegen den Uhrzeigersinn; jeder andere Wert oder gar keiner dreht sie im Uhrzeigersinn. Sie wird nicht vom Vorbild übernommen. |
 
 Auch eine Lackierung kann für dein neues Flugzeug gelten: Schreib die Id des Flugzeugs aus `Airplanes` (hier `Bf109`) als `Airplane` der Lackierung.
@@ -150,14 +152,14 @@ Die Effekte des Flugzeugs kommen vom Vorbild und sitzen dort, wo sie am Vorbild 
 
 ## Markierungspunkte { #marking-points }
 
-Ein neues Flugzeug trägt die Markierungs-Decals des Flugzeugs, auf dem es basiert, in dessen Stil, Größen und Farben: die Staffelkennung, den eigenen Buchstaben des Flugzeugs, die Kokarden, den Seitenleitwerksstreifen und die Seriennummer. Das Spiel kann nicht wissen, wohin sie auf deinem Modell gehören, deshalb zeigt es eine Markierung nur dort, wo dein Modell eine Stelle dafür nennt. Setze für jede gewünschte Markierung einen leeren Knoten (ohne Mesh) in dein Modell und nenne ihn `Marking-<Seite>-<Platz>`, zum Beispiel `Marking-Port-Image`. Jeder Punkt ist optional: Eine Markierung ohne Punkt wird nicht gezeigt, und ein Modell ganz ohne Markierungspunkte zeigt keine Markierungen. Die Markierungen stattdessen in die Textur zu malen geht weiterhin.
+Ein neues Flugzeug trägt die Markierungs-Decals des Flugzeugs, auf dem es basiert, in dessen Stil, Größen und Farben: die Staffelkennung, den eigenen Buchstaben des Flugzeugs, die Kokarden, den Seitenleitwerksstreifen und die Seriennummer. Das Spiel kann nicht wissen, wohin sie auf deinem Modell gehören, deshalb zeigt es eine Markierung nur dort, wo dein Modell eine Stelle dafür nennt. Setze für jede gewünschte Markierung einen leeren Knoten (ohne Mesh) in dein Modell und nenne ihn `Marking-<Seite>-<Platz>`, zum Beispiel `Marking-Port-Fuselage`. Jeder Punkt ist optional: Eine Markierung ohne Punkt wird nicht gezeigt, und ein Modell ganz ohne Markierungspunkte zeigt keine Markierungen. Die Markierungen stattdessen in die Textur zu malen geht weiterhin.
 
 | Platz | Was er zeigt |
 |---|---|
 | `LeftText` | Die Staffelkennung, der Teil der Kennung vor dem `-` (`U5` von `U5-G`). |
-| `Image` | Die Kokarde am Rumpf. |
+| `Fuselage` | Die Kokarde am Rumpf. |
 | `RightText` | Den eigenen Buchstaben des Flugzeugs, der Teil der Kennung nach dem `-` (`G` von `U5-G`). |
-| `Nose` | Bei einem neuen Flugzeug vorerst nichts: Nasenbilder gehören zur Lackierung eines Flugzeugs des Spiels, nicht zum Vorbild. Male Nasenbilder in deine Textur. |
+| `Nose` | Nichts, solange du unter `MarkingImages` kein Bild dafür angibst: Nasenbilder gehören zur Lackierung eines Flugzeugs des Spiels, nicht zum Vorbild. Oder male das Nasenbild in deine Textur. |
 | `Wing` | Die Kokarde oben auf dem Flügel. |
 | `UnderWing` | Die Kokarde unter dem Flügel. |
 | `FinFlash` | Den Streifen am Seitenleitwerk. |

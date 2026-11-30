@@ -85,6 +85,8 @@ Mods/
 | `Name` | no | The name the skin selection shows. It is one text for all languages. Without it, the skin id is shown. |
 | `BaseSkin` | no | The built-in skin your skin starts from. Its material is copied, and every texture your mod does not ship stays that skin's. Without it, the airplane's first skin is used (see [Airplane ids](#airplane-ids)). |
 | `HiddenMarkings` | no | The markings the game should not draw on your skin, because your texture already paints them. See [Hiding the game's markings](#hiding-the-games-markings). Without it, every marking is shown. |
+| `MarkingImages` | no | Pictures of your own for the roundels, the nose art and the fin flash. See [Your own marking images](#your-own-marking-images). |
+| `SquadronCode`, `PlaneLetter`, `SerialNumber` | no | Fixed texts to show instead of the squadron code, airplane letter and serial number the game makes up. See [Your own squadron code, letter and serial number](#your-own-squadron-code-letter-and-serial-number). |
 
 !!! warning
     Keep the file valid JSON: no comments, no trailing commas.
@@ -108,7 +110,7 @@ The game draws markings on every airplane: the squadron code and the airplane's 
 | Marking | What it is |
 |---|---|
 | `LeftText` | The squadron code, the part of the designation before the `-` (`U5` of `U5-G`). |
-| `Image` | The decal image: the roundel on the fuselage. |
+| `Fuselage` | The roundel on the fuselage. |
 | `RightText` | The airplane's own letter, the part of the designation after the `-` (`G` of `U5-G`). |
 | `Nose` | The nose art some built-in skins carry. |
 | `Wing` | The roundel on top of the wing. |
@@ -116,7 +118,68 @@ The game draws markings on every airplane: the squadron code and the airplane's 
 | `FinFlash` | The fin flash on the tail fin. |
 | `SerialNumber` | The airplane's serial number, e.g. `PT255`. |
 
-Every name hides that marking on both sides of the airplane, port and starboard together; one side cannot be hidden alone. Upper and lower case do not matter. A name that is not in this list is skipped, with a warning in the [log](../start/troubleshooting.md#find-the-playerlog). A [new airplane](new-airplanes.md) takes the same key in its `Airplanes` entry, for the skins in its own folder.
+Every name hides that marking on both sides of the airplane, port and starboard together; one side cannot be hidden alone. Upper and lower case do not matter. A name that is not in this list is skipped, with a warning in the [log](../start/troubleshooting.md#find-the-playerlog). A [new airplane](new-airplanes.md) takes the same key in its `Airplanes` entry, for the skins in its own folder; it takes `MarkingImages`, `SquadronCode`, `PlaneLetter` and `SerialNumber` there too.
+
+### Your own marking images
+
+The game draws the roundels, the nose art and the fin flash as decals on the airplane, not as part of your texture. A skin can swap the picture of each of these for an image of its own with `MarkingImages`. Each entry names a marking and the picture file for it:
+
+```json
+{
+  "Skins": {
+    "DesertRat": {
+      "Airplane": "spitfire",
+      "MarkingImages": {
+        "Fuselage": "desert_roundel.png",
+        "Wing": "desert_roundel.png",
+        "UnderWing": "desert_roundel_under.png",
+        "FinFlash": "desert_flash.png",
+        "Nose": "shark_mouth.png"
+      }
+    }
+  }
+}
+```
+
+| Marking | What it replaces |
+|---|---|
+| `Fuselage` | The roundel on the fuselage. |
+| `Nose` | The nose art, on both sides. |
+| `Wing` | The roundel on top of the wing. |
+| `UnderWing` | The roundel under the wing. |
+| `FinFlash` | The fin flash on the tail fin. The picture's left edge points towards the nose. |
+
+- The picture lies in the `Airplanes/` folder like your textures, in a subfolder if you like. The game finds it by its file name alone, capitalisation does not matter, and one file may serve several markings. For a [new airplane](new-airplanes.md) it lies in the airplane's own folder.
+- Use a PNG with a transparent background: only the shape shows on the airplane. A JPEG has no transparency and shows as a solid rectangle. The edge of a shape is cut where the picture is half transparent, so a very faint glow disappears and a soft edge turns sharp.
+- The picture is drawn whole, at the size and place the airplane gives that marking, so draw it with the shape of the built-in one: round for the roundels, square for the nose art. The same limits as for textures apply (4096 × 4096 pixels, 10 MB).
+- A marking you leave out keeps the game's own picture. If your texture paints it instead, hide it with `HiddenMarkings`.
+- Only these five markings take a picture. The squadron code, the airplane's letter and the serial number are text: see the next section.
+- A name that is not one of the five, or a file the folder does not hold, is skipped with a warning in the [log](../start/troubleshooting.md#find-the-playerlog), and the game's own picture stays.
+
+### Your own squadron code, letter and serial number
+
+The game makes up a squadron code, an airplane letter and a serial number for every airplane. A skin can show texts of its own instead:
+
+```json
+{
+  "Skins": {
+    "DesertRat": {
+      "Airplane": "spitfire",
+      "SquadronCode": "XR",
+      "PlaneLetter": "Q",
+      "SerialNumber": "P7350"
+    }
+  }
+}
+```
+
+| Key | What it replaces |
+|---|---|
+| `SquadronCode` | The squadron code, the part of the designation before the `-` (`XR` of `XR-Q`). |
+| `PlaneLetter` | The airplane's own letter, the part after the `-` (`Q` of `XR-Q`). |
+| `SerialNumber` | The serial number, e.g. `P7350`. |
+
+Each key that is in the file replaces the game's text on both sides, for every airplane painted in this skin. A key you leave out keeps the game's own text, and `""` shows nothing. A text of yours shows even on an airplane that has no code or letter of its own, but not when `HiddenMarkings` hides that marking. Only what is drawn on the airplane changes: the designation and the serial number the game gives the airplane stay as they are in the menus and in the save. Use capital letters and digits: the game's lettering has no others, and a character it lacks is left out.
 
 ### When a skin is skipped
 

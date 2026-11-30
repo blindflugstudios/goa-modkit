@@ -85,6 +85,8 @@ Mods/
 | `Name` | nein | Der Name, den die Lackierungsauswahl zeigt. Ein Text für alle Sprachen. Ohne ihn wird die Skin-Id angezeigt. |
 | `BaseSkin` | nein | Die eingebaute Lackierung, von der deine ausgeht. Ihr Material wird kopiert, und jede Textur, die deine Mod nicht mitbringt, bleibt die dieser Lackierung. Ohne ihn wird die erste Lackierung des Flugzeugs genommen (siehe [Flugzeug-Ids](#airplane-ids)). |
 | `HiddenMarkings` | nein | Die Markierungen, die das Spiel auf deiner Lackierung nicht zeichnen soll, weil deine Textur sie schon malt. Siehe [Markierungen des Spiels ausblenden](#hiding-the-games-markings). Ohne ihn werden alle Markierungen gezeigt. |
+| `MarkingImages` | nein | Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen. Siehe [Eigene Markierungsbilder](#your-own-marking-images). |
+| `SquadronCode`, `PlaneLetter`, `SerialNumber` | nein | Feste Texte, die statt Staffelcode, Flugzeugbuchstabe und Seriennummer des Spiels gezeigt werden. Siehe [Eigener Staffelcode, Buchstabe und eigene Seriennummer](#your-own-squadron-code-letter-and-serial-number). |
 
 !!! warning
     Die Datei muss gültiges JSON bleiben: keine Kommentare, keine Kommas am Ende.
@@ -108,7 +110,7 @@ Das Spiel zeichnet auf jedes Flugzeug Markierungen: den Staffelcode und den Buch
 | Markierung | Was sie ist |
 |---|---|
 | `LeftText` | Der Staffelcode, der Teil der Kennung vor dem `-` (`U5` von `U5-G`). |
-| `Image` | Das Decal-Bild: die Kokarde am Rumpf. |
+| `Fuselage` | Die Kokarde am Rumpf. |
 | `RightText` | Der eigene Buchstabe des Flugzeugs, der Teil der Kennung nach dem `-` (`G` von `U5-G`). |
 | `Nose` | Die Nose-Art, die manche eingebauten Lackierungen tragen. |
 | `Wing` | Die Kokarde oben auf dem Flügel. |
@@ -116,7 +118,68 @@ Das Spiel zeichnet auf jedes Flugzeug Markierungen: den Staffelcode und den Buch
 | `FinFlash` | Der Streifen am Seitenleitwerk. |
 | `SerialNumber` | Die Seriennummer des Flugzeugs, z. B. `PT255`. |
 
-Jeder Name blendet die Markierung auf beiden Seiten des Flugzeugs aus, Backbord und Steuerbord zusammen; eine Seite allein lässt sich nicht ausblenden. Groß- und Kleinschreibung spielen keine Rolle. Ein Name, der nicht in dieser Liste steht, wird übersprungen, mit einer Warnung im [Log](../start/troubleshooting.md#find-the-playerlog). Ein [neues Flugzeug](new-airplanes.md) nimmt denselben Schlüssel in seinem Eintrag unter `Airplanes` an, für die Lackierungen in seinem eigenen Ordner.
+Jeder Name blendet die Markierung auf beiden Seiten des Flugzeugs aus, Backbord und Steuerbord zusammen; eine Seite allein lässt sich nicht ausblenden. Groß- und Kleinschreibung spielen keine Rolle. Ein Name, der nicht in dieser Liste steht, wird übersprungen, mit einer Warnung im [Log](../start/troubleshooting.md#find-the-playerlog). Ein [neues Flugzeug](new-airplanes.md) nimmt denselben Schlüssel in seinem Eintrag unter `Airplanes` an, für die Lackierungen in seinem eigenen Ordner; dort nimmt es auch `MarkingImages`, `SquadronCode`, `PlaneLetter` und `SerialNumber` an.
+
+### Eigene Markierungsbilder { #your-own-marking-images }
+
+Das Spiel zeichnet die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen als Decals auf das Flugzeug, nicht als Teil deiner Textur. Eine Lackierung kann das Bild jeder dieser Markierungen mit `MarkingImages` gegen ein eigenes Bild tauschen. Jeder Eintrag nennt eine Markierung und die Bilddatei dafür:
+
+```json
+{
+  "Skins": {
+    "DesertRat": {
+      "Airplane": "spitfire",
+      "MarkingImages": {
+        "Fuselage": "desert_roundel.png",
+        "Wing": "desert_roundel.png",
+        "UnderWing": "desert_roundel_under.png",
+        "FinFlash": "desert_flash.png",
+        "Nose": "shark_mouth.png"
+      }
+    }
+  }
+}
+```
+
+| Markierung | Was sie ersetzt |
+|---|---|
+| `Fuselage` | Die Kokarde am Rumpf. |
+| `Nose` | Die Nose-Art, auf beiden Seiten. |
+| `Wing` | Die Kokarde oben auf dem Flügel. |
+| `UnderWing` | Die Kokarde unter dem Flügel. |
+| `FinFlash` | Der Streifen am Seitenleitwerk. Der linke Bildrand zeigt zur Nase. |
+
+- Das Bild liegt wie deine Texturen im Ordner `Airplanes/`, wenn du magst in einem Unterordner. Das Spiel findet es allein am Dateinamen, Groß- und Kleinschreibung spielen keine Rolle, und eine Datei darf für mehrere Markierungen dienen. Bei einem [neuen Flugzeug](new-airplanes.md) liegt es im eigenen Ordner des Flugzeugs.
+- Nimm ein PNG mit transparentem Hintergrund: Auf dem Flugzeug erscheint nur die Form. Ein JPEG hat keine Transparenz und erscheint als ausgefülltes Rechteck. Der Rand einer Form wird dort geschnitten, wo das Bild halb durchsichtig ist; ein sehr schwacher Schimmer verschwindet also, und ein weicher Rand wird scharf.
+- Das Bild wird ganz gezeichnet, in der Größe und an der Stelle, die das Flugzeug für diese Markierung vorgibt. Zeichne es also in der Form der eingebauten: rund für die Kokarden, quadratisch für die Nose-Art. Es gelten dieselben Grenzen wie für Texturen (4096 × 4096 Pixel, 10 MB).
+- Eine Markierung, die du weglässt, behält das Bild des Spiels. Malt deine Textur sie stattdessen, blende sie mit `HiddenMarkings` aus.
+- Nur diese fünf Markierungen nehmen ein Bild an. Staffelcode, Buchstabe und Seriennummer sind Text: siehe nächster Abschnitt.
+- Ein Name, der keine der fünf ist, oder eine Datei, die der Ordner nicht enthält, wird mit einer Warnung im [Log](../start/troubleshooting.md#find-the-playerlog) übersprungen, und das Bild des Spiels bleibt.
+
+### Eigener Staffelcode, Buchstabe und eigene Seriennummer { #your-own-squadron-code-letter-and-serial-number }
+
+Das Spiel denkt sich für jedes Flugzeug einen Staffelcode, einen Buchstaben und eine Seriennummer aus. Eine Lackierung kann stattdessen eigene Texte zeigen:
+
+```json
+{
+  "Skins": {
+    "DesertRat": {
+      "Airplane": "spitfire",
+      "SquadronCode": "XR",
+      "PlaneLetter": "Q",
+      "SerialNumber": "P7350"
+    }
+  }
+}
+```
+
+| Schlüssel | Was er ersetzt |
+|---|---|
+| `SquadronCode` | Der Staffelcode, der Teil der Kennung vor dem `-` (`XR` von `XR-Q`). |
+| `PlaneLetter` | Der eigene Buchstabe des Flugzeugs, der Teil nach dem `-` (`Q` von `XR-Q`). |
+| `SerialNumber` | Die Seriennummer, z. B. `P7350`. |
+
+Jeder Schlüssel, der in der Datei steht, ersetzt den Text des Spiels auf beiden Seiten, für jedes Flugzeug in dieser Lackierung. Ein Schlüssel, den du weglässt, behält den Text des Spiels, und `""` zeigt nichts. Ein Text von dir erscheint auch auf einem Flugzeug, das keinen eigenen Code oder Buchstaben hat, aber nicht, wenn `HiddenMarkings` diese Markierung ausblendet. Es ändert sich nur, was auf dem Flugzeug gezeichnet wird: Kennung und Seriennummer, die das Spiel dem Flugzeug gibt, bleiben in den Menüs und im Spielstand, wie sie sind. Nimm Großbuchstaben und Ziffern: Die Schrift des Spiels hat keine anderen, und ein fehlendes Zeichen wird weggelassen.
 
 ### Wann eine Lackierung übersprungen wird { #when-a-skin-is-skipped }
 

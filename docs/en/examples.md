@@ -15,6 +15,7 @@ The fastest way to your own mission: copy `coastal_patrol`, rename the files and
 | [`chain_airfield`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/chain_airfield) | A chain four deep, all of it in JSON. |
 | [`campaign_kanalkampf`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/campaign_kanalkampf) | A campaign with a memory: conditions JSON cannot express, because they involve counting. |
 | [`script_only_scramble`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/script_only_scramble) | A mission with **no JSON at all**, gating and scaling itself from Python. |
+| [`airplane_skin_markings`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/airplane_skin_markings) | An airplane skin with its own roundels, nose art and fin flash (`MarkingImages`) and its own squadron code, letter and serial number. See [Airplane skins](content/airplanes.md). |
 | [`quests`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/quests) | Three quest files: a simple starter quest, a follow-up quest, and a quest that belongs to one map. See [Quests](quests/index.md). |
 
 ## Chain or campaign?

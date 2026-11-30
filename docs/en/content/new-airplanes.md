@@ -56,6 +56,8 @@ New airplanes go under `Airplanes` in the mod's `Airplanes/config.json`, the sam
 | `Stats` | no | Stats that differ from the based-on airplane, keyed by the column names of the game's airplane table (`Health`, `Crew`, `Fuel Capacity`, ...). Values are text: `"Health": "90"`, `"Crew": "Pilot,Gunner"`. |
 | `CrewSlots` | no | Where each crew member's slot sits on the blueprint, in crew order, as `[x, y]` fractions of the drawing: `[0, 0]` is the bottom left corner, `[1, 1]` the top right. Slots you leave out are spread across the middle. |
 | `HiddenMarkings` | no | The markings the game should not draw on the airplane's own skins, because their textures already paint them, e.g. `["LeftText", "RightText"]`. Same names as for a skin, see [Hiding the game's markings](airplanes.md#hiding-the-games-markings). Without it, every marking that has a [marking point](#marking-points) is shown. |
+| `MarkingImages` | no | Pictures of your own for the airplane's roundels, nose art and fin flash, in the airplane's own folder. Same entries as for a skin, see [Your own marking images](airplanes.md#your-own-marking-images). |
+| `SquadronCode`, `PlaneLetter`, `SerialNumber` | no | Fixed texts to show on the airplane's own skins instead of the ones the game makes up. Same as for a skin, see [Your own squadron code, letter and serial number](airplanes.md#your-own-squadron-code-letter-and-serial-number). |
 | `PropellerDirection` | no | The way the propellers turn, as seen from the pilot's seat. `"CounterClockwise"` turns them counter-clockwise; any other value, or none, turns them clockwise. It is not taken from the based-on airplane. |
 
 A skin may be painted on your new airplane too: write the airplane's id from `Airplanes` (here `Bf109`) as the skin's `Airplane`.
@@ -150,14 +152,14 @@ The airplane's effects come from the based-on airplane, and they sit where they 
 
 ## Marking points
 
-A new airplane carries the marking decals of the airplane it is based on, in that airplane's style, sizes and colours: the squadron code, the airplane's own letter, the roundels, the fin flash and the serial number. The game cannot know where they belong on your model, so it shows a marking only where your model names a spot for it. Put an empty node (no mesh) in your model for each marking you want and name it `Marking-<side>-<slot>`, for example `Marking-Port-Image`. Every point is optional: a marking without a point is not shown, and a model without any marking point shows no markings at all. Painting the markings into your texture instead still works.
+A new airplane carries the marking decals of the airplane it is based on, in that airplane's style, sizes and colours: the squadron code, the airplane's own letter, the roundels, the fin flash and the serial number. The game cannot know where they belong on your model, so it shows a marking only where your model names a spot for it. Put an empty node (no mesh) in your model for each marking you want and name it `Marking-<side>-<slot>`, for example `Marking-Port-Fuselage`. Every point is optional: a marking without a point is not shown, and a model without any marking point shows no markings at all. Painting the markings into your texture instead still works.
 
 | Slot | What it shows |
 |---|---|
 | `LeftText` | The squadron code, the part of the designation before the `-` (`U5` of `U5-G`). |
-| `Image` | The roundel on the fuselage. |
+| `Fuselage` | The roundel on the fuselage. |
 | `RightText` | The airplane's own letter, the part of the designation after the `-` (`G` of `U5-G`). |
-| `Nose` | Nothing on a new airplane yet: nose art comes from the skin of a built-in airplane, not from the based-on airplane. Paint nose art into your texture. |
+| `Nose` | Nothing unless you give a picture for it under `MarkingImages`: nose art comes from the skin of a built-in airplane, not from the based-on airplane. Or paint nose art into your texture. |
 | `Wing` | The roundel on top of the wing. |
 | `UnderWing` | The roundel under the wing. |
 | `FinFlash` | The fin flash on the tail fin. |

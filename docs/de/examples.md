@@ -15,6 +15,7 @@ Der schnellste Weg zu deiner eigenen Mission: Kopier `coastal_patrol`, benenne d
 | [`chain_airfield`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/chain_airfield) | Eine Kette mit vier Stufen, komplett in JSON. |
 | [`campaign_kanalkampf`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/campaign_kanalkampf) | Eine Kampagne mit Gedächtnis: Bedingungen, die JSON nicht ausdrücken kann, weil dabei gezählt wird. |
 | [`script_only_scramble`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/script_only_scramble) | Eine Mission **ganz ohne JSON**, die sich selbst aus Python heraus sperrt und skaliert. |
+| [`airplane_skin_markings`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/airplane_skin_markings) | Eine Flugzeug-Lackierung mit eigenen Kokarden, Nose-Art und Seitenleitwerk-Streifen (`MarkingImages`) sowie eigenem Staffelcode, Buchstaben und eigener Seriennummer. Siehe [Flugzeug-Lackierungen](content/airplanes.md). |
 | [`quests`](https://github.com/blindflugstudios/goa-modkit/tree/main/examples/quests) | Drei Quest-Dateien: eine einfache Einstiegsquest, eine Folgequest und eine Quest, die zu einer bestimmten Karte gehört. Siehe [Quests](quests/index.md). |
 
 ## Kette oder Kampagne? { #chain-or-campaign }

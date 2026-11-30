@@ -1,0 +1,18 @@
+{
+  "Skins": {
+    "DesertRat": {
+      "Airplane": "spitfire",
+      "Name": "Desert Rat",
+      "SquadronCode": "XR",
+      "PlaneLetter": "Q",
+      "SerialNumber": "P7350",
+      "MarkingImages": {
+        "Fuselage": "desert_roundel.png",
+        "Wing": "desert_wing.png",
+        "UnderWing": "desert_underwing.png",
+        "FinFlash": "desert_flash.png",
+        "Nose": "shark_mouth.png"
+      }
+    }
+  }
+}
