@@ -153,6 +153,7 @@ The game draws the roundels, the nose art and the fin flash as decals on the air
 - Use a PNG with a transparent background: only the shape shows on the airplane. A JPEG has no transparency and shows as a solid rectangle. The edge of a shape is cut where the picture is half transparent, so a very faint glow disappears and a soft edge turns sharp.
 - The picture is drawn whole, at the size and place the airplane gives that marking, so draw it with the shape of the built-in one: round for the roundels, square for the nose art. The same limits as for textures apply (4096 × 4096 pixels, 10 MB).
 - A marking you leave out keeps the game's own picture. If your texture paints it instead, hide it with `HiddenMarkings`.
+- `Nose` shows only on an airplane whose markings have a nose point, and today that is the Kittyhawk. On the other airplanes a `Nose` picture is accepted but nothing is drawn.
 - Only these five markings take a picture. The squadron code, the airplane's letter and the serial number are text: see the next section.
 - A name that is not one of the five, or a file the folder does not hold, is skipped with a warning in the [log](../start/troubleshooting.md#find-the-playerlog), and the game's own picture stays.
 

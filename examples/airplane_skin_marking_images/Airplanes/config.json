@@ -1,0 +1,15 @@
+{
+  "Skins": {
+    "SharkNose": {
+      "Airplane": "kittyhawk",
+      "Name": "Shark Nose",
+      "MarkingImages": {
+        "Fuselage": "shark_roundel.png",
+        "Wing": "shark_wing.png",
+        "UnderWing": "shark_underwing.png",
+        "FinFlash": "shark_flash.png",
+        "Nose": "shark_mouth.png"
+      }
+    }
+  }
+}

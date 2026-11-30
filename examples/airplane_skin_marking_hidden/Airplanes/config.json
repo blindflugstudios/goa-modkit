@@ -1,0 +1,18 @@
+{
+  "Skins": {
+    "StarAndBars": {
+      "Airplane": "kittyhawk",
+      "Name": "Star and Bars",
+      "HiddenMarkings": ["Wing", "UnderWing", "FinFlash", "Nose"],
+      "MarkingImages": {
+        "Fuselage": "star_fuselage.png"
+      },
+      "SquadronCode": "US"
+    },
+    "Plain": {
+      "Airplane": "kittyhawk",
+      "Name": "Plain",
+      "HiddenMarkings": ["LeftText", "Fuselage", "RightText", "Nose", "Wing", "UnderWing", "FinFlash", "SerialNumber"]
+    }
+  }
+}

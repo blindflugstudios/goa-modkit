@@ -153,6 +153,7 @@ Das Spiel zeichnet die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen al
 - Nimm ein PNG mit transparentem Hintergrund: Auf dem Flugzeug erscheint nur die Form. Ein JPEG hat keine Transparenz und erscheint als ausgefülltes Rechteck. Der Rand einer Form wird dort geschnitten, wo das Bild halb durchsichtig ist; ein sehr schwacher Schimmer verschwindet also, und ein weicher Rand wird scharf.
 - Das Bild wird ganz gezeichnet, in der Größe und an der Stelle, die das Flugzeug für diese Markierung vorgibt. Zeichne es also in der Form der eingebauten: rund für die Kokarden, quadratisch für die Nose-Art. Es gelten dieselben Grenzen wie für Texturen (4096 × 4096 Pixel, 10 MB).
 - Eine Markierung, die du weglässt, behält das Bild des Spiels. Malt deine Textur sie stattdessen, blende sie mit `HiddenMarkings` aus.
+- `Nose` erscheint nur auf einem Flugzeug, dessen Markierungen einen Nasenpunkt haben, und das ist heute die Kittyhawk. Bei den anderen Flugzeugen wird ein `Nose`-Bild angenommen, aber nichts gezeichnet.
 - Nur diese fünf Markierungen nehmen ein Bild an. Staffelcode, Buchstabe und Seriennummer sind Text: siehe nächster Abschnitt.
 - Ein Name, der keine der fünf ist, oder eine Datei, die der Ordner nicht enthält, wird mit einer Warnung im [Log](../start/troubleshooting.md#find-the-playerlog) übersprungen, und das Bild des Spiels bleibt.
 

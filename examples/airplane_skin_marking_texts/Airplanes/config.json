@@ -1,0 +1,16 @@
+{
+  "Skins": {
+    "Squadron303": {
+      "Airplane": "hurricane",
+      "Name": "303 Squadron",
+      "SquadronCode": "RF",
+      "PlaneLetter": "J",
+      "SerialNumber": "V6777"
+    },
+    "NoSerial": {
+      "Airplane": "hurricane",
+      "Name": "No Serial Number",
+      "SerialNumber": ""
+    }
+  }
+}

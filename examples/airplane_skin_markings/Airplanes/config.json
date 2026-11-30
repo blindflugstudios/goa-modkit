@@ -10,8 +10,7 @@
         "Fuselage": "desert_roundel.png",
         "Wing": "desert_wing.png",
         "UnderWing": "desert_underwing.png",
-        "FinFlash": "desert_flash.png",
-        "Nose": "shark_mouth.png"
+        "FinFlash": "desert_flash.png"
       }
     }
   }
