@@ -1915,6 +1915,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#text-colour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Textfarbe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-skins-designation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2635,6 +2646,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#text-colour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Textfarbe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-skins-designation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2869,6 +2891,11 @@
 <td>Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen. Siehe <a href="#your-own-marking-images">Eigene Markierungsbilder</a>.</td>
 </tr>
 <tr>
+<td><code>MarkingTextColor</code>, <code>PlaneLetterColor</code></td>
+<td>nein</td>
+<td>Die Farbe von Staffelcode und Buchstabe und die des Buchstabens allein, z. B. <code>"#101010"</code>. Siehe <a href="#text-colour">Textfarbe</a>. Ohne sie die Farbe des Flugzeugs, auf das die Lackierung gemalt wird.</td>
+</tr>
+<tr>
 <td><code>Designation</code></td>
 <td>nein</td>
 <td>Die Kennung, die jedes Flugzeug in dieser Lackierung bekommt, ausgedacht (<code>"#-"</code> für eine Zahl vor dem Kreuz) oder fest (<code>"1-"</code>). Siehe <a href="#the-skins-designation">Die Kennung der Lackierung</a>. Ohne ihn behält das Flugzeug die Kennung seines Typs.</td>
@@ -3031,6 +3058,37 @@
 </tbody>
 </table>
 <p>Jeder Schlüssel, der in der Datei steht, ersetzt den Text des Spiels auf beiden Seiten, für jedes Flugzeug in dieser Lackierung. Ein Schlüssel, den du weglässt, behält den Text des Spiels, und <code>""</code> zeigt nichts. Ein Text von dir erscheint auch auf einem Flugzeug, das keinen eigenen Code oder Buchstaben hat, aber nicht, wenn <code>HiddenMarkings</code> diese Markierung ausblendet. Es ändert sich nur, was auf dem Flugzeug gezeichnet wird: Kennung und Seriennummer, die das Spiel dem Flugzeug gibt, bleiben in den Menüs und im Spielstand, wie sie sind. Um die Kennung selbst zu ändern und das Spiel für jedes Flugzeug eine Zahl oder Buchstaben ausdenken zu lassen, nimm <a href="#the-skins-designation"><code>Designation</code></a>. Nimm Großbuchstaben und Ziffern: Die Schrift des Spiels hat keine anderen, und ein fehlendes Zeichen wird weggelassen.</p>
+<h3 id="text-colour">Textfarbe</h3>
+<p>Staffelcode und Buchstabe nehmen die Textfarbe des Flugzeugs, auf das deine Lackierung gemalt wird oder an das dein neues Flugzeug angelehnt ist: Sky bei einer Spitfire. Auf einem hellen Flugzeug ist das schwer zu lesen. Gib deine eigene Farbe als Hex-Farbe an, so wie Bildprogramme sie schreiben (<code>#</code> und sechs Ziffern für Rot, Grün und Blau):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Skins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"JG26_Yellow"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bf109"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"MarkingTextColor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#101010"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"PlaneLetterColor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#E8C800"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Was er färbt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MarkingTextColor</code></td>
+<td>Staffelcode und Buchstabe.</td>
+</tr>
+<tr>
+<td><code>PlaneLetterColor</code></td>
+<td>Nur den Buchstaben, z. B. in der Staffelfarbe wie bei deutschen Kennungen. Ohne ihn nimmt der Buchstabe <code>MarkingTextColor</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Schlüssel, den du weglässt, behält die Farbe des Spiels. Ein Wert, der keine Farbe ist, wird übersprungen, mit einer Warnung im <a href="#checking-the-log">Log</a>. Die Seriennummer behält ihre eigene Farbe. Ein <a href="../new-airplanes/">neues Flugzeug</a> nimmt beide Schlüssel auch in seinem Eintrag unter <code>Airplanes</code> an, für die Lackierungen in seinem eigenen Ordner. Eine Lackierung, die du unter <code>Skins</code> für ein neues Flugzeug hinzufügst, übernimmt dessen Farben nicht: Gib ihr eigene <code>MarkingTextColor</code> und <code>PlaneLetterColor</code>.</p>
 <h3 id="the-skins-designation">Die Kennung der Lackierung</h3>
 <p>Manche Lackierungen malen ihre eigene Kennung, zum Beispiel die Zahl eines deutschen Jägers vor dem Kreuz. <code>Designation</code> gibt jedem Flugzeug in dieser Lackierung eine passende Kennung, in den Menüs, im Crew-Fenster und im Spielstand ebenso wie auf dem Rumpf:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
