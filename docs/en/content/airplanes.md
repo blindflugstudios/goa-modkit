@@ -86,6 +86,7 @@ Mods/
 | `BaseSkin` | no | The built-in skin your skin starts from. Its material is copied, and every texture your mod does not ship stays that skin's. Without it, the airplane's first skin is used (see [Airplane ids](#airplane-ids)). |
 | `HiddenMarkings` | no | The markings the game should not draw on your skin, because your texture already paints them. See [Hiding the game's markings](#hiding-the-games-markings). Without it, every marking is shown. |
 | `MarkingImages` | no | Pictures of your own for the roundels, the nose art and the fin flash. See [Your own marking images](#your-own-marking-images). |
+| `Designation` | no | The designation every airplane painted in this skin gets, made up (`"#-"` for a number ahead of the cross) or fixed (`"1-"`). See [The skin's designation](#the-skins-designation). Without it, the airplane keeps the designation of its type. |
 | `SquadronCode`, `PlaneLetter`, `SerialNumber` | no | Fixed texts to show instead of the squadron code, airplane letter and serial number the game makes up. See [Your own squadron code, letter and serial number](#your-own-squadron-code-letter-and-serial-number). |
 
 !!! warning
@@ -180,7 +181,38 @@ The game makes up a squadron code, an airplane letter and a serial number for ev
 | `PlaneLetter` | The airplane's own letter, the part after the `-` (`Q` of `XR-Q`). |
 | `SerialNumber` | The serial number, e.g. `P7350`. |
 
-Each key that is in the file replaces the game's text on both sides, for every airplane painted in this skin. A key you leave out keeps the game's own text, and `""` shows nothing. A text of yours shows even on an airplane that has no code or letter of its own, but not when `HiddenMarkings` hides that marking. Only what is drawn on the airplane changes: the designation and the serial number the game gives the airplane stay as they are in the menus and in the save. Use capital letters and digits: the game's lettering has no others, and a character it lacks is left out.
+Each key that is in the file replaces the game's text on both sides, for every airplane painted in this skin. A key you leave out keeps the game's own text, and `""` shows nothing. A text of yours shows even on an airplane that has no code or letter of its own, but not when `HiddenMarkings` hides that marking. Only what is drawn on the airplane changes: the designation and the serial number the game gives the airplane stay as they are in the menus and in the save. To change the designation itself, and have the game make up a number or letters for each airplane, use [`Designation`](#the-skins-designation). Use capital letters and digits: the game's lettering has no others, and a character it lacks is left out.
+
+### The skin's designation
+
+Some skins paint their own designation, for example a German fighter's number ahead of the cross. `Designation` gives every airplane painted in the skin a designation that fits, in the menus, the crew window and the save as well as on the fuselage:
+
+```json
+{
+  "Skins": {
+    "JG26_Yellow": {
+      "Airplane": "Bf109",
+      "Designation": "#-",
+      "HiddenMarkings": ["LeftText", "RightText"]
+    },
+    "KG55_Bomber": {
+      "Airplane": "Bf109",
+      "Designation": "G1-?K"
+    },
+    "Galland": {
+      "Airplane": "Bf109",
+      "Designation": "1-"
+    }
+  }
+}
+```
+
+It works like the `Designation` of a [new airplane](new-airplanes.md#designation): `#` becomes a number, `?` a letter, and every other character stays as you wrote it. `"#-"` gives `1-`, `2-`, `3-` ...; `"G1-?K"` gives `G1-AK`, `G1-BK` ...; a designation without `#` or `?`, like `"1-"`, is used exactly as written, for every airplane in the skin.
+
+- The airplane gets the designation when it is painted in the skin, or when it arrives already wearing it. Its designation changes only when the old one does not fit the skin's: painting a `"#-"` airplane in another `"#-"` skin keeps its number.
+- Painting it in a skin without `Designation` gives it back the designation of its airplane type.
+- Airplanes in a save keep the designation they had; changing `Designation` later only affects airplanes painted after that.
+- When your texture paints the code and number itself, add `"HiddenMarkings": ["LeftText", "RightText"]` so the game does not draw its own on top. Without it, the game draws the designation as decals.
 
 ### When a skin is skipped
 

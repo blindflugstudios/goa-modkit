@@ -58,9 +58,31 @@ New airplanes go under `Airplanes` in the mod's `Airplanes/config.json`, the sam
 | `HiddenMarkings` | no | The markings the game should not draw on the airplane's own skins, because their textures already paint them, e.g. `["LeftText", "RightText"]`. Same names as for a skin, see [Hiding the game's markings](airplanes.md#hiding-the-games-markings). Without it, every marking that has a [marking point](#marking-points) is shown. |
 | `MarkingImages` | no | Pictures of your own for the airplane's roundels, nose art and fin flash, in the airplane's own folder. Same entries as for a skin, see [Your own marking images](airplanes.md#your-own-marking-images). |
 | `SquadronCode`, `PlaneLetter`, `SerialNumber` | no | Fixed texts to show on the airplane's own skins instead of the ones the game makes up. Same as for a skin, see [Your own squadron code, letter and serial number](airplanes.md#your-own-squadron-code-letter-and-serial-number). |
+| `Designation` | no | How the game designates each airplane of this type, e.g. `"#-"` for a number ahead of the cross or `"1H-??"` for two letters after it. See [Designation](#designation). Without it, the map's squadron code and one letter (`AB-C`). |
 | `PropellerDirection` | no | The way the propellers turn, as seen from the pilot's seat. `"CounterClockwise"` turns them counter-clockwise; any other value, or none, turns them clockwise. It is not taken from the based-on airplane. |
 
 A skin may be painted on your new airplane too: write the airplane's id from `Airplanes` (here `Bf109`) as the skin's `Airplane`.
+
+## Designation
+
+Every airplane gets a designation when it arrives, for example `AB-C`. The menus, the crew window and the save show it, and the game draws it on the fuselage: the part before the `-` on the left of the roundel (`LeftText`), the part after it on the right (`RightText`). The game's own airplanes take the map's squadron code and the first free letter. A new airplane can ask for a different form with `Designation`. In it, `#` becomes a number, `?` a letter, and every other character stays as you wrote it:
+
+| `Designation` | The airplanes get | For example |
+|---|---|---|
+| `"#-"` | `1-`, `2-`, `3-` ... | A German fighter: a number ahead of the cross, nothing after it. |
+| `"-#"` | `-1`, `-2`, `-3` ... | A number after the cross only. |
+| `"1H-??"` | `1H-AA`, `1H-AB`, `1H-AC` ... | A German bomber: a fixed code ahead of the cross, two letters after it. |
+| `"1H-?K"` | `1H-AK`, `1H-BK`, `1H-CK` ... | The airplane's own letter, then a fixed Staffel letter. |
+| `"#-?"` | `1-A`, `2-B`, `3-C` ... | A number and a letter. |
+| `"5-#"` | `5-1`, `5-2`, `5-3` ... | A fixed number and a counted one. |
+| `"1H-AB"` | `1H-AB` for every airplane | A fixed designation: nothing is made up. |
+| `"-"` | `-` | No designation: nothing on the fuselage, and only the `-` in the menus. |
+
+```json
+{ "Airplanes": { "Bf109": { "BasedOn": "spitfire", "Name": "Captured Bf 109", "Designation": "#-" } } }
+```
+
+Each new airplane of the type takes the first designation no other airplane at your base carries, so two airplanes never share one unless the pattern has no `#` or `?`. All placeholders in one pattern count together: `"#-#"` gives `1-1`, `2-2`. Numbers do not stop at 12: a thirteenth fighter gets `13-`. Letters run A to Z without X. The designation is fixed when the airplane arrives: changing `Designation` later changes only airplanes that arrive after that, not the ones already in your save. A skin with a [`Designation` of its own](airplanes.md#the-skins-designation) wins over the airplane's while the airplane wears it. `SquadronCode` and `PlaneLetter` still replace what is drawn on the fuselage, see [Your own squadron code, letter and serial number](airplanes.md#your-own-squadron-code-letter-and-serial-number).
 
 ## Naming the parts of the model
 

@@ -86,6 +86,7 @@ Mods/
 | `BaseSkin` | nein | Die eingebaute Lackierung, von der deine ausgeht. Ihr Material wird kopiert, und jede Textur, die deine Mod nicht mitbringt, bleibt die dieser Lackierung. Ohne ihn wird die erste Lackierung des Flugzeugs genommen (siehe [Flugzeug-Ids](#airplane-ids)). |
 | `HiddenMarkings` | nein | Die Markierungen, die das Spiel auf deiner Lackierung nicht zeichnen soll, weil deine Textur sie schon malt. Siehe [Markierungen des Spiels ausblenden](#hiding-the-games-markings). Ohne ihn werden alle Markierungen gezeigt. |
 | `MarkingImages` | nein | Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen. Siehe [Eigene Markierungsbilder](#your-own-marking-images). |
+| `Designation` | nein | Die Kennung, die jedes Flugzeug in dieser Lackierung bekommt, ausgedacht (`"#-"` für eine Zahl vor dem Kreuz) oder fest (`"1-"`). Siehe [Die Kennung der Lackierung](#the-skins-designation). Ohne ihn behält das Flugzeug die Kennung seines Typs. |
 | `SquadronCode`, `PlaneLetter`, `SerialNumber` | nein | Feste Texte, die statt Staffelcode, Flugzeugbuchstabe und Seriennummer des Spiels gezeigt werden. Siehe [Eigener Staffelcode, Buchstabe und eigene Seriennummer](#your-own-squadron-code-letter-and-serial-number). |
 
 !!! warning
@@ -180,7 +181,38 @@ Das Spiel denkt sich für jedes Flugzeug einen Staffelcode, einen Buchstaben und
 | `PlaneLetter` | Der eigene Buchstabe des Flugzeugs, der Teil nach dem `-` (`Q` von `XR-Q`). |
 | `SerialNumber` | Die Seriennummer, z. B. `P7350`. |
 
-Jeder Schlüssel, der in der Datei steht, ersetzt den Text des Spiels auf beiden Seiten, für jedes Flugzeug in dieser Lackierung. Ein Schlüssel, den du weglässt, behält den Text des Spiels, und `""` zeigt nichts. Ein Text von dir erscheint auch auf einem Flugzeug, das keinen eigenen Code oder Buchstaben hat, aber nicht, wenn `HiddenMarkings` diese Markierung ausblendet. Es ändert sich nur, was auf dem Flugzeug gezeichnet wird: Kennung und Seriennummer, die das Spiel dem Flugzeug gibt, bleiben in den Menüs und im Spielstand, wie sie sind. Nimm Großbuchstaben und Ziffern: Die Schrift des Spiels hat keine anderen, und ein fehlendes Zeichen wird weggelassen.
+Jeder Schlüssel, der in der Datei steht, ersetzt den Text des Spiels auf beiden Seiten, für jedes Flugzeug in dieser Lackierung. Ein Schlüssel, den du weglässt, behält den Text des Spiels, und `""` zeigt nichts. Ein Text von dir erscheint auch auf einem Flugzeug, das keinen eigenen Code oder Buchstaben hat, aber nicht, wenn `HiddenMarkings` diese Markierung ausblendet. Es ändert sich nur, was auf dem Flugzeug gezeichnet wird: Kennung und Seriennummer, die das Spiel dem Flugzeug gibt, bleiben in den Menüs und im Spielstand, wie sie sind. Um die Kennung selbst zu ändern und das Spiel für jedes Flugzeug eine Zahl oder Buchstaben ausdenken zu lassen, nimm [`Designation`](#the-skins-designation). Nimm Großbuchstaben und Ziffern: Die Schrift des Spiels hat keine anderen, und ein fehlendes Zeichen wird weggelassen.
+
+### Die Kennung der Lackierung { #the-skins-designation }
+
+Manche Lackierungen malen ihre eigene Kennung, zum Beispiel die Zahl eines deutschen Jägers vor dem Kreuz. `Designation` gibt jedem Flugzeug in dieser Lackierung eine passende Kennung, in den Menüs, im Crew-Fenster und im Spielstand ebenso wie auf dem Rumpf:
+
+```json
+{
+  "Skins": {
+    "JG26_Yellow": {
+      "Airplane": "Bf109",
+      "Designation": "#-",
+      "HiddenMarkings": ["LeftText", "RightText"]
+    },
+    "KG55_Bomber": {
+      "Airplane": "Bf109",
+      "Designation": "G1-?K"
+    },
+    "Galland": {
+      "Airplane": "Bf109",
+      "Designation": "1-"
+    }
+  }
+}
+```
+
+Es funktioniert wie `Designation` bei einem [neuen Flugzeug](new-airplanes.md#designation): `#` wird zu einer Zahl, `?` zu einem Buchstaben, und jedes andere Zeichen bleibt, wie du es geschrieben hast. `"#-"` ergibt `1-`, `2-`, `3-` ...; `"G1-?K"` ergibt `G1-AK`, `G1-BK` ...; eine Kennung ohne `#` oder `?`, wie `"1-"`, wird genau so verwendet, für jedes Flugzeug in der Lackierung.
+
+- Das Flugzeug bekommt die Kennung, wenn es in der Lackierung bemalt wird oder schon mit ihr ankommt. Seine Kennung ändert sich nur, wenn die alte nicht zur Lackierung passt: Wird ein `"#-"`-Flugzeug in einer anderen `"#-"`-Lackierung bemalt, behält es seine Zahl.
+- Bemalst du es in einer Lackierung ohne `Designation`, bekommt es wieder die Kennung seines Flugzeugtyps.
+- Flugzeuge im Spielstand behalten ihre Kennung; änderst du `Designation` später, betrifft das nur Flugzeuge, die danach bemalt werden.
+- Malt deine Textur Code und Zahl selbst, trag `"HiddenMarkings": ["LeftText", "RightText"]` ein, damit das Spiel nicht seine eigenen darüber zeichnet. Ohne das zeichnet das Spiel die Kennung als Abziehbilder.
 
 ### Wann eine Lackierung übersprungen wird { #when-a-skin-is-skipped }
 

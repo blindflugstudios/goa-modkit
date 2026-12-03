@@ -58,9 +58,31 @@ Neue Flugzeuge stehen unter `Airplanes` in der `Airplanes/config.json` der Mod, 
 | `HiddenMarkings` | nein | Die Markierungen, die das Spiel auf den eigenen Lackierungen des Flugzeugs nicht zeichnen soll, weil ihre Texturen sie schon malen, z. B. `["LeftText", "RightText"]`. Dieselben Namen wie bei einer Lackierung, siehe [Markierungen des Spiels ausblenden](airplanes.md#hiding-the-games-markings). Ohne ihn wird jede Markierung gezeigt, die einen [Markierungspunkt](#marking-points) hat. |
 | `MarkingImages` | nein | Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen des Flugzeugs, im eigenen Ordner des Flugzeugs. Dieselben Einträge wie bei einer Lackierung, siehe [Eigene Markierungsbilder](airplanes.md#your-own-marking-images). |
 | `SquadronCode`, `PlaneLetter`, `SerialNumber` | nein | Feste Texte, die auf den eigenen Lackierungen des Flugzeugs statt der vom Spiel ausgedachten gezeigt werden. Wie bei einer Lackierung, siehe [Eigener Staffelcode, Buchstabe und eigene Seriennummer](airplanes.md#your-own-squadron-code-letter-and-serial-number). |
+| `Designation` | nein | Wie das Spiel jedes Flugzeug dieses Typs kennzeichnet, z. B. `"#-"` für eine Zahl vor dem Kreuz oder `"1H-??"` für zwei Buchstaben dahinter. Siehe [Kennung](#designation). Ohne ihn das Staffelkürzel der Karte und ein Buchstabe (`AB-C`). |
 | `PropellerDirection` | nein | Die Drehrichtung der Propeller, vom Pilotensitz aus gesehen. `"CounterClockwise"` dreht sie gegen den Uhrzeigersinn; jeder andere Wert oder gar keiner dreht sie im Uhrzeigersinn. Sie wird nicht vom Vorbild übernommen. |
 
 Auch eine Lackierung kann für dein neues Flugzeug gelten: Schreib die Id des Flugzeugs aus `Airplanes` (hier `Bf109`) als `Airplane` der Lackierung.
+
+## Kennung { #designation }
+
+Jedes Flugzeug bekommt bei seiner Ankunft eine Kennung, zum Beispiel `AB-C`. Die Menüs, das Crew-Fenster und der Spielstand zeigen sie, und das Spiel zeichnet sie auf den Rumpf: den Teil vor dem `-` links der Kokarde (`LeftText`), den Teil danach rechts (`RightText`). Die Flugzeuge des Spiels nehmen das Staffelkürzel der Karte und den ersten freien Buchstaben. Ein neues Flugzeug kann mit `Designation` eine andere Form verlangen. Darin wird `#` zu einer Zahl, `?` zu einem Buchstaben, und jedes andere Zeichen bleibt, wie du es geschrieben hast:
+
+| `Designation` | Die Flugzeuge bekommen | Zum Beispiel |
+|---|---|---|
+| `"#-"` | `1-`, `2-`, `3-` ... | Ein deutscher Jäger: eine Zahl vor dem Kreuz, nichts dahinter. |
+| `"-#"` | `-1`, `-2`, `-3` ... | Nur eine Zahl hinter dem Kreuz. |
+| `"1H-??"` | `1H-AA`, `1H-AB`, `1H-AC` ... | Ein deutscher Bomber: ein fester Code vor dem Kreuz, zwei Buchstaben dahinter. |
+| `"1H-?K"` | `1H-AK`, `1H-BK`, `1H-CK` ... | Der eigene Buchstabe des Flugzeugs, dann ein fester Staffelbuchstabe. |
+| `"#-?"` | `1-A`, `2-B`, `3-C` ... | Eine Zahl und ein Buchstabe. |
+| `"5-#"` | `5-1`, `5-2`, `5-3` ... | Eine feste Zahl und eine gezählte. |
+| `"1H-AB"` | `1H-AB` für jedes Flugzeug | Eine feste Kennung: Nichts wird ausgedacht. |
+| `"-"` | `-` | Keine Kennung: nichts auf dem Rumpf, und in den Menüs nur der `-`. |
+
+```json
+{ "Airplanes": { "Bf109": { "BasedOn": "spitfire", "Name": "Captured Bf 109", "Designation": "#-" } } }
+```
+
+Jedes neue Flugzeug des Typs nimmt die erste Kennung, die kein anderes Flugzeug auf deinem Stützpunkt trägt; zwei Flugzeuge teilen sich also nur dann eine, wenn das Muster kein `#` oder `?` hat. Alle Platzhalter eines Musters zählen gemeinsam: `"#-#"` ergibt `1-1`, `2-2`. Die Zahlen hören nicht bei 12 auf: Ein dreizehnter Jäger bekommt `13-`. Die Buchstaben laufen von A bis Z ohne X. Die Kennung steht fest, sobald das Flugzeug ankommt: Änderst du `Designation` später, ändert das nur Flugzeuge, die danach ankommen, nicht die in deinem Spielstand. Eine Lackierung mit [eigener `Designation`](airplanes.md#the-skins-designation) geht der des Flugzeugs vor, solange das Flugzeug sie trägt. `SquadronCode` und `PlaneLetter` ersetzen weiterhin, was auf den Rumpf gezeichnet wird, siehe [Eigener Staffelcode, Buchstabe und eigene Seriennummer](airplanes.md#your-own-squadron-code-letter-and-serial-number).
 
 ## Die Teile des Modells benennen { #naming-the-parts-of-the-model }
 
