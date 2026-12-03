@@ -1915,6 +1915,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-skins-designation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Die Kennung der Lackierung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-a-skin-is-skipped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2624,6 +2635,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-skins-designation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Die Kennung der Lackierung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-a-skin-is-skipped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2847,6 +2869,11 @@
 <td>Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen. Siehe <a href="#your-own-marking-images">Eigene Markierungsbilder</a>.</td>
 </tr>
 <tr>
+<td><code>Designation</code></td>
+<td>nein</td>
+<td>Die Kennung, die jedes Flugzeug in dieser Lackierung bekommt, ausgedacht (<code>"#-"</code> für eine Zahl vor dem Kreuz) oder fest (<code>"1-"</code>). Siehe <a href="#the-skins-designation">Die Kennung der Lackierung</a>. Ohne ihn behält das Flugzeug die Kennung seines Typs.</td>
+</tr>
+<tr>
 <td><code>SquadronCode</code>, <code>PlaneLetter</code>, <code>SerialNumber</code></td>
 <td>nein</td>
 <td>Feste Texte, die statt Staffelcode, Flugzeugbuchstabe und Seriennummer des Spiels gezeigt werden. Siehe <a href="#your-own-squadron-code-letter-and-serial-number">Eigener Staffelcode, Buchstabe und eigene Seriennummer</a>.</td>
@@ -3003,7 +3030,34 @@
 </tr>
 </tbody>
 </table>
-<p>Jeder Schlüssel, der in der Datei steht, ersetzt den Text des Spiels auf beiden Seiten, für jedes Flugzeug in dieser Lackierung. Ein Schlüssel, den du weglässt, behält den Text des Spiels, und <code>""</code> zeigt nichts. Ein Text von dir erscheint auch auf einem Flugzeug, das keinen eigenen Code oder Buchstaben hat, aber nicht, wenn <code>HiddenMarkings</code> diese Markierung ausblendet. Es ändert sich nur, was auf dem Flugzeug gezeichnet wird: Kennung und Seriennummer, die das Spiel dem Flugzeug gibt, bleiben in den Menüs und im Spielstand, wie sie sind. Nimm Großbuchstaben und Ziffern: Die Schrift des Spiels hat keine anderen, und ein fehlendes Zeichen wird weggelassen.</p>
+<p>Jeder Schlüssel, der in der Datei steht, ersetzt den Text des Spiels auf beiden Seiten, für jedes Flugzeug in dieser Lackierung. Ein Schlüssel, den du weglässt, behält den Text des Spiels, und <code>""</code> zeigt nichts. Ein Text von dir erscheint auch auf einem Flugzeug, das keinen eigenen Code oder Buchstaben hat, aber nicht, wenn <code>HiddenMarkings</code> diese Markierung ausblendet. Es ändert sich nur, was auf dem Flugzeug gezeichnet wird: Kennung und Seriennummer, die das Spiel dem Flugzeug gibt, bleiben in den Menüs und im Spielstand, wie sie sind. Um die Kennung selbst zu ändern und das Spiel für jedes Flugzeug eine Zahl oder Buchstaben ausdenken zu lassen, nimm <a href="#the-skins-designation"><code>Designation</code></a>. Nimm Großbuchstaben und Ziffern: Die Schrift des Spiels hat keine anderen, und ein fehlendes Zeichen wird weggelassen.</p>
+<h3 id="the-skins-designation">Die Kennung der Lackierung</h3>
+<p>Manche Lackierungen malen ihre eigene Kennung, zum Beispiel die Zahl eines deutschen Jägers vor dem Kreuz. <code>Designation</code> gibt jedem Flugzeug in dieser Lackierung eine passende Kennung, in den Menüs, im Crew-Fenster und im Spielstand ebenso wie auf dem Rumpf:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Skins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"JG26_Yellow"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bf109"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Designation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#-"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"HiddenMarkings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"LeftText"</span><span class="p">,</span><span class="w"> </span><span class="s2">"RightText"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"KG55_Bomber"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bf109"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Designation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"G1-?K"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"Galland"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bf109"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Designation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1-"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Es funktioniert wie <code>Designation</code> bei einem <a href="../new-airplanes/#designation">neuen Flugzeug</a>: <code>#</code> wird zu einer Zahl, <code>?</code> zu einem Buchstaben, und jedes andere Zeichen bleibt, wie du es geschrieben hast. <code>"#-"</code> ergibt <code>1-</code>, <code>2-</code>, <code>3-</code> ...; <code>"G1-?K"</code> ergibt <code>G1-AK</code>, <code>G1-BK</code> ...; eine Kennung ohne <code>#</code> oder <code>?</code>, wie <code>"1-"</code>, wird genau so verwendet, für jedes Flugzeug in der Lackierung.</p>
+<ul>
+<li>Das Flugzeug bekommt die Kennung, wenn es in der Lackierung bemalt wird oder schon mit ihr ankommt. Seine Kennung ändert sich nur, wenn die alte nicht zur Lackierung passt: Wird ein <code>"#-"</code>-Flugzeug in einer anderen <code>"#-"</code>-Lackierung bemalt, behält es seine Zahl.</li>
+<li>Bemalst du es in einer Lackierung ohne <code>Designation</code>, bekommt es wieder die Kennung seines Flugzeugtyps.</li>
+<li>Flugzeuge im Spielstand behalten ihre Kennung; änderst du <code>Designation</code> später, betrifft das nur Flugzeuge, die danach bemalt werden.</li>
+<li>Malt deine Textur Code und Zahl selbst, trag <code>"HiddenMarkings": ["LeftText", "RightText"]</code> ein, damit das Spiel nicht seine eigenen darüber zeichnet. Ohne das zeichnet das Spiel die Kennung als Abziehbilder.</li>
+</ul>
 <h3 id="when-a-skin-is-skipped">Wann eine Lackierung übersprungen wird</h3>
 <p>Eine Lackierung wird weggelassen, mit einer Warnung im <a href="../../start/troubleshooting/#find-the-playerlog">Log</a>, wenn:</p>
 <ul>

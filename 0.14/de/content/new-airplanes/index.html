@@ -1898,6 +1898,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#designation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kennung
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#naming-the-parts-of-the-model" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2545,6 +2556,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#designation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kennung
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#naming-the-parts-of-the-model" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2762,6 +2784,11 @@
 <td>Feste Texte, die auf den eigenen Lackierungen des Flugzeugs statt der vom Spiel ausgedachten gezeigt werden. Wie bei einer Lackierung, siehe <a href="../airplanes/#your-own-squadron-code-letter-and-serial-number">Eigener Staffelcode, Buchstabe und eigene Seriennummer</a>.</td>
 </tr>
 <tr>
+<td><code>Designation</code></td>
+<td>nein</td>
+<td>Wie das Spiel jedes Flugzeug dieses Typs kennzeichnet, z. B. <code>"#-"</code> für eine Zahl vor dem Kreuz oder <code>"1H-??"</code> für zwei Buchstaben dahinter. Siehe <a href="#designation">Kennung</a>. Ohne ihn das Staffelkürzel der Karte und ein Buchstabe (<code>AB-C</code>).</td>
+</tr>
+<tr>
 <td><code>PropellerDirection</code></td>
 <td>nein</td>
 <td>Die Drehrichtung der Propeller, vom Pilotensitz aus gesehen. <code>"CounterClockwise"</code> dreht sie gegen den Uhrzeigersinn; jeder andere Wert oder gar keiner dreht sie im Uhrzeigersinn. Sie wird nicht vom Vorbild übernommen.</td>
@@ -2769,6 +2796,62 @@
 </tbody>
 </table>
 <p>Auch eine Lackierung kann für dein neues Flugzeug gelten: Schreib die Id des Flugzeugs aus <code>Airplanes</code> (hier <code>Bf109</code>) als <code>Airplane</code> der Lackierung.</p>
+<h2 id="designation">Kennung</h2>
+<p>Jedes Flugzeug bekommt bei seiner Ankunft eine Kennung, zum Beispiel <code>AB-C</code>. Die Menüs, das Crew-Fenster und der Spielstand zeigen sie, und das Spiel zeichnet sie auf den Rumpf: den Teil vor dem <code>-</code> links der Kokarde (<code>LeftText</code>), den Teil danach rechts (<code>RightText</code>). Die Flugzeuge des Spiels nehmen das Staffelkürzel der Karte und den ersten freien Buchstaben. Ein neues Flugzeug kann mit <code>Designation</code> eine andere Form verlangen. Darin wird <code>#</code> zu einer Zahl, <code>?</code> zu einem Buchstaben, und jedes andere Zeichen bleibt, wie du es geschrieben hast:</p>
+<table>
+<thead>
+<tr>
+<th><code>Designation</code></th>
+<th>Die Flugzeuge bekommen</th>
+<th>Zum Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"#-"</code></td>
+<td><code>1-</code>, <code>2-</code>, <code>3-</code> ...</td>
+<td>Ein deutscher Jäger: eine Zahl vor dem Kreuz, nichts dahinter.</td>
+</tr>
+<tr>
+<td><code>"-#"</code></td>
+<td><code>-1</code>, <code>-2</code>, <code>-3</code> ...</td>
+<td>Nur eine Zahl hinter dem Kreuz.</td>
+</tr>
+<tr>
+<td><code>"1H-??"</code></td>
+<td><code>1H-AA</code>, <code>1H-AB</code>, <code>1H-AC</code> ...</td>
+<td>Ein deutscher Bomber: ein fester Code vor dem Kreuz, zwei Buchstaben dahinter.</td>
+</tr>
+<tr>
+<td><code>"1H-?K"</code></td>
+<td><code>1H-AK</code>, <code>1H-BK</code>, <code>1H-CK</code> ...</td>
+<td>Der eigene Buchstabe des Flugzeugs, dann ein fester Staffelbuchstabe.</td>
+</tr>
+<tr>
+<td><code>"#-?"</code></td>
+<td><code>1-A</code>, <code>2-B</code>, <code>3-C</code> ...</td>
+<td>Eine Zahl und ein Buchstabe.</td>
+</tr>
+<tr>
+<td><code>"5-#"</code></td>
+<td><code>5-1</code>, <code>5-2</code>, <code>5-3</code> ...</td>
+<td>Eine feste Zahl und eine gezählte.</td>
+</tr>
+<tr>
+<td><code>"1H-AB"</code></td>
+<td><code>1H-AB</code> für jedes Flugzeug</td>
+<td>Eine feste Kennung: Nichts wird ausgedacht.</td>
+</tr>
+<tr>
+<td><code>"-"</code></td>
+<td><code>-</code></td>
+<td>Keine Kennung: nichts auf dem Rumpf, und in den Menüs nur der <code>-</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"Airplanes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Bf109"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"BasedOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spitfire"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Captured Bf 109"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Designation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#-"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Jedes neue Flugzeug des Typs nimmt die erste Kennung, die kein anderes Flugzeug auf deinem Stützpunkt trägt; zwei Flugzeuge teilen sich also nur dann eine, wenn das Muster kein <code>#</code> oder <code>?</code> hat. Alle Platzhalter eines Musters zählen gemeinsam: <code>"#-#"</code> ergibt <code>1-1</code>, <code>2-2</code>. Die Zahlen hören nicht bei 12 auf: Ein dreizehnter Jäger bekommt <code>13-</code>. Die Buchstaben laufen von A bis Z ohne X. Die Kennung steht fest, sobald das Flugzeug ankommt: Änderst du <code>Designation</code> später, ändert das nur Flugzeuge, die danach ankommen, nicht die in deinem Spielstand. Eine Lackierung mit <a href="../airplanes/#the-skins-designation">eigener <code>Designation</code></a> geht der des Flugzeugs vor, solange das Flugzeug sie trägt. <code>SquadronCode</code> und <code>PlaneLetter</code> ersetzen weiterhin, was auf den Rumpf gezeichnet wird, siehe <a href="../airplanes/#your-own-squadron-code-letter-and-serial-number">Eigener Staffelcode, Buchstabe und eigene Seriennummer</a>.</p>
 <h2 id="naming-the-parts-of-the-model">Die Teile des Modells benennen</h2>
 <p>Das Spiel findet die Teile deines Modells über die Namen der Knoten. Groß- und Kleinschreibung, <code>-</code>, <code>_</code>, <code>.</code> und Leerzeichen spielen keine Rolle, <code>Air-Pivot</code>, <code>air_pivot</code> und <code>AirPivot</code> sind also dasselbe. Die Flugzeuge des Spiels verwenden genau diese Namen, du kannst dir also eines in deinem 3D-Programm ansehen.</p>
 <table>

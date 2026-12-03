@@ -1915,6 +1915,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-skins-designation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The skin's designation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-a-skin-is-skipped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2624,6 +2635,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-skins-designation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The skin's designation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-a-skin-is-skipped" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2847,6 +2869,11 @@
 <td>Pictures of your own for the roundels, the nose art and the fin flash. See <a href="#your-own-marking-images">Your own marking images</a>.</td>
 </tr>
 <tr>
+<td><code>Designation</code></td>
+<td>no</td>
+<td>The designation every airplane painted in this skin gets, made up (<code>"#-"</code> for a number ahead of the cross) or fixed (<code>"1-"</code>). See <a href="#the-skins-designation">The skin's designation</a>. Without it, the airplane keeps the designation of its type.</td>
+</tr>
+<tr>
 <td><code>SquadronCode</code>, <code>PlaneLetter</code>, <code>SerialNumber</code></td>
 <td>no</td>
 <td>Fixed texts to show instead of the squadron code, airplane letter and serial number the game makes up. See <a href="#your-own-squadron-code-letter-and-serial-number">Your own squadron code, letter and serial number</a>.</td>
@@ -3003,7 +3030,34 @@
 </tr>
 </tbody>
 </table>
-<p>Each key that is in the file replaces the game's text on both sides, for every airplane painted in this skin. A key you leave out keeps the game's own text, and <code>""</code> shows nothing. A text of yours shows even on an airplane that has no code or letter of its own, but not when <code>HiddenMarkings</code> hides that marking. Only what is drawn on the airplane changes: the designation and the serial number the game gives the airplane stay as they are in the menus and in the save. Use capital letters and digits: the game's lettering has no others, and a character it lacks is left out.</p>
+<p>Each key that is in the file replaces the game's text on both sides, for every airplane painted in this skin. A key you leave out keeps the game's own text, and <code>""</code> shows nothing. A text of yours shows even on an airplane that has no code or letter of its own, but not when <code>HiddenMarkings</code> hides that marking. Only what is drawn on the airplane changes: the designation and the serial number the game gives the airplane stay as they are in the menus and in the save. To change the designation itself, and have the game make up a number or letters for each airplane, use <a href="#the-skins-designation"><code>Designation</code></a>. Use capital letters and digits: the game's lettering has no others, and a character it lacks is left out.</p>
+<h3 id="the-skins-designation">The skin's designation</h3>
+<p>Some skins paint their own designation, for example a German fighter's number ahead of the cross. <code>Designation</code> gives every airplane painted in the skin a designation that fits, in the menus, the crew window and the save as well as on the fuselage:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Skins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"JG26_Yellow"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bf109"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Designation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#-"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"HiddenMarkings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"LeftText"</span><span class="p">,</span><span class="w"> </span><span class="s2">"RightText"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"KG55_Bomber"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bf109"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Designation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"G1-?K"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"Galland"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"Airplane"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bf109"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Designation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1-"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>It works like the <code>Designation</code> of a <a href="../new-airplanes/#designation">new airplane</a>: <code>#</code> becomes a number, <code>?</code> a letter, and every other character stays as you wrote it. <code>"#-"</code> gives <code>1-</code>, <code>2-</code>, <code>3-</code> ...; <code>"G1-?K"</code> gives <code>G1-AK</code>, <code>G1-BK</code> ...; a designation without <code>#</code> or <code>?</code>, like <code>"1-"</code>, is used exactly as written, for every airplane in the skin.</p>
+<ul>
+<li>The airplane gets the designation when it is painted in the skin, or when it arrives already wearing it. Its designation changes only when the old one does not fit the skin's: painting a <code>"#-"</code> airplane in another <code>"#-"</code> skin keeps its number.</li>
+<li>Painting it in a skin without <code>Designation</code> gives it back the designation of its airplane type.</li>
+<li>Airplanes in a save keep the designation they had; changing <code>Designation</code> later only affects airplanes painted after that.</li>
+<li>When your texture paints the code and number itself, add <code>"HiddenMarkings": ["LeftText", "RightText"]</code> so the game does not draw its own on top. Without it, the game draws the designation as decals.</li>
+</ul>
 <h3 id="when-a-skin-is-skipped">When a skin is skipped</h3>
 <p>A skin is left out, with a warning in the <a href="../../start/troubleshooting/#find-the-playerlog">log</a>, when:</p>
 <ul>

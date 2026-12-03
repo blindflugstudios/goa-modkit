@@ -1898,6 +1898,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#designation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#naming-the-parts-of-the-model" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2545,6 +2556,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#designation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#naming-the-parts-of-the-model" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2762,6 +2784,11 @@
 <td>Fixed texts to show on the airplane's own skins instead of the ones the game makes up. Same as for a skin, see <a href="../airplanes/#your-own-squadron-code-letter-and-serial-number">Your own squadron code, letter and serial number</a>.</td>
 </tr>
 <tr>
+<td><code>Designation</code></td>
+<td>no</td>
+<td>How the game designates each airplane of this type, e.g. <code>"#-"</code> for a number ahead of the cross or <code>"1H-??"</code> for two letters after it. See <a href="#designation">Designation</a>. Without it, the map's squadron code and one letter (<code>AB-C</code>).</td>
+</tr>
+<tr>
 <td><code>PropellerDirection</code></td>
 <td>no</td>
 <td>The way the propellers turn, as seen from the pilot's seat. <code>"CounterClockwise"</code> turns them counter-clockwise; any other value, or none, turns them clockwise. It is not taken from the based-on airplane.</td>
@@ -2769,6 +2796,62 @@
 </tbody>
 </table>
 <p>A skin may be painted on your new airplane too: write the airplane's id from <code>Airplanes</code> (here <code>Bf109</code>) as the skin's <code>Airplane</code>.</p>
+<h2 id="designation">Designation</h2>
+<p>Every airplane gets a designation when it arrives, for example <code>AB-C</code>. The menus, the crew window and the save show it, and the game draws it on the fuselage: the part before the <code>-</code> on the left of the roundel (<code>LeftText</code>), the part after it on the right (<code>RightText</code>). The game's own airplanes take the map's squadron code and the first free letter. A new airplane can ask for a different form with <code>Designation</code>. In it, <code>#</code> becomes a number, <code>?</code> a letter, and every other character stays as you wrote it:</p>
+<table>
+<thead>
+<tr>
+<th><code>Designation</code></th>
+<th>The airplanes get</th>
+<th>For example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"#-"</code></td>
+<td><code>1-</code>, <code>2-</code>, <code>3-</code> ...</td>
+<td>A German fighter: a number ahead of the cross, nothing after it.</td>
+</tr>
+<tr>
+<td><code>"-#"</code></td>
+<td><code>-1</code>, <code>-2</code>, <code>-3</code> ...</td>
+<td>A number after the cross only.</td>
+</tr>
+<tr>
+<td><code>"1H-??"</code></td>
+<td><code>1H-AA</code>, <code>1H-AB</code>, <code>1H-AC</code> ...</td>
+<td>A German bomber: a fixed code ahead of the cross, two letters after it.</td>
+</tr>
+<tr>
+<td><code>"1H-?K"</code></td>
+<td><code>1H-AK</code>, <code>1H-BK</code>, <code>1H-CK</code> ...</td>
+<td>The airplane's own letter, then a fixed Staffel letter.</td>
+</tr>
+<tr>
+<td><code>"#-?"</code></td>
+<td><code>1-A</code>, <code>2-B</code>, <code>3-C</code> ...</td>
+<td>A number and a letter.</td>
+</tr>
+<tr>
+<td><code>"5-#"</code></td>
+<td><code>5-1</code>, <code>5-2</code>, <code>5-3</code> ...</td>
+<td>A fixed number and a counted one.</td>
+</tr>
+<tr>
+<td><code>"1H-AB"</code></td>
+<td><code>1H-AB</code> for every airplane</td>
+<td>A fixed designation: nothing is made up.</td>
+</tr>
+<tr>
+<td><code>"-"</code></td>
+<td><code>-</code></td>
+<td>No designation: nothing on the fuselage, and only the <code>-</code> in the menus.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"Airplanes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Bf109"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"BasedOn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spitfire"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Captured Bf 109"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Designation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#-"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Each new airplane of the type takes the first designation no other airplane at your base carries, so two airplanes never share one unless the pattern has no <code>#</code> or <code>?</code>. All placeholders in one pattern count together: <code>"#-#"</code> gives <code>1-1</code>, <code>2-2</code>. Numbers do not stop at 12: a thirteenth fighter gets <code>13-</code>. Letters run A to Z without X. The designation is fixed when the airplane arrives: changing <code>Designation</code> later changes only airplanes that arrive after that, not the ones already in your save. A skin with a <a href="../airplanes/#the-skins-designation"><code>Designation</code> of its own</a> wins over the airplane's while the airplane wears it. <code>SquadronCode</code> and <code>PlaneLetter</code> still replace what is drawn on the fuselage, see <a href="../airplanes/#your-own-squadron-code-letter-and-serial-number">Your own squadron code, letter and serial number</a>.</p>
 <h2 id="naming-the-parts-of-the-model">Naming the parts of the model</h2>
 <p>The game finds the parts of your model by their node names. Capital letters, <code>-</code>, <code>_</code>, <code>.</code> and spaces do not matter, so <code>Air-Pivot</code>, <code>air_pivot</code> and <code>AirPivot</code> are the same. The game's own airplanes use exactly these names, so you can look at one in your 3D program.</p>
 <table>
