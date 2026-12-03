@@ -86,6 +86,7 @@ Mods/
 | `BaseSkin` | nein | Die eingebaute Lackierung, von der deine ausgeht. Ihr Material wird kopiert, und jede Textur, die deine Mod nicht mitbringt, bleibt die dieser Lackierung. Ohne ihn wird die erste Lackierung des Flugzeugs genommen (siehe [Flugzeug-Ids](#airplane-ids)). |
 | `HiddenMarkings` | nein | Die Markierungen, die das Spiel auf deiner Lackierung nicht zeichnen soll, weil deine Textur sie schon malt. Siehe [Markierungen des Spiels ausblenden](#hiding-the-games-markings). Ohne ihn werden alle Markierungen gezeigt. |
 | `MarkingImages` | nein | Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen. Siehe [Eigene Markierungsbilder](#your-own-marking-images). |
+| `MarkingTextColor`, `PlaneLetterColor` | nein | Die Farbe von Staffelcode und Buchstabe und die des Buchstabens allein, z. B. `"#101010"`. Siehe [Textfarbe](#text-colour). Ohne sie die Farbe des Flugzeugs, auf das die Lackierung gemalt wird. |
 | `Designation` | nein | Die Kennung, die jedes Flugzeug in dieser Lackierung bekommt, ausgedacht (`"#-"` für eine Zahl vor dem Kreuz) oder fest (`"1-"`). Siehe [Die Kennung der Lackierung](#the-skins-designation). Ohne ihn behält das Flugzeug die Kennung seines Typs. |
 | `SquadronCode`, `PlaneLetter`, `SerialNumber` | nein | Feste Texte, die statt Staffelcode, Flugzeugbuchstabe und Seriennummer des Spiels gezeigt werden. Siehe [Eigener Staffelcode, Buchstabe und eigene Seriennummer](#your-own-squadron-code-letter-and-serial-number). |
 
@@ -182,6 +183,29 @@ Das Spiel denkt sich für jedes Flugzeug einen Staffelcode, einen Buchstaben und
 | `SerialNumber` | Die Seriennummer, z. B. `P7350`. |
 
 Jeder Schlüssel, der in der Datei steht, ersetzt den Text des Spiels auf beiden Seiten, für jedes Flugzeug in dieser Lackierung. Ein Schlüssel, den du weglässt, behält den Text des Spiels, und `""` zeigt nichts. Ein Text von dir erscheint auch auf einem Flugzeug, das keinen eigenen Code oder Buchstaben hat, aber nicht, wenn `HiddenMarkings` diese Markierung ausblendet. Es ändert sich nur, was auf dem Flugzeug gezeichnet wird: Kennung und Seriennummer, die das Spiel dem Flugzeug gibt, bleiben in den Menüs und im Spielstand, wie sie sind. Um die Kennung selbst zu ändern und das Spiel für jedes Flugzeug eine Zahl oder Buchstaben ausdenken zu lassen, nimm [`Designation`](#the-skins-designation). Nimm Großbuchstaben und Ziffern: Die Schrift des Spiels hat keine anderen, und ein fehlendes Zeichen wird weggelassen.
+
+### Textfarbe { #text-colour }
+
+Staffelcode und Buchstabe nehmen die Textfarbe des Flugzeugs, auf das deine Lackierung gemalt wird oder an das dein neues Flugzeug angelehnt ist: Sky bei einer Spitfire. Auf einem hellen Flugzeug ist das schwer zu lesen. Gib deine eigene Farbe als Hex-Farbe an, so wie Bildprogramme sie schreiben (`#` und sechs Ziffern für Rot, Grün und Blau):
+
+```json
+{
+  "Skins": {
+    "JG26_Yellow": {
+      "Airplane": "Bf109",
+      "MarkingTextColor": "#101010",
+      "PlaneLetterColor": "#E8C800"
+    }
+  }
+}
+```
+
+| Schlüssel | Was er färbt |
+|---|---|
+| `MarkingTextColor` | Staffelcode und Buchstabe. |
+| `PlaneLetterColor` | Nur den Buchstaben, z. B. in der Staffelfarbe wie bei deutschen Kennungen. Ohne ihn nimmt der Buchstabe `MarkingTextColor`. |
+
+Ein Schlüssel, den du weglässt, behält die Farbe des Spiels. Ein Wert, der keine Farbe ist, wird übersprungen, mit einer Warnung im [Log](#checking-the-log). Die Seriennummer behält ihre eigene Farbe. Ein [neues Flugzeug](new-airplanes.md) nimmt beide Schlüssel auch in seinem Eintrag unter `Airplanes` an, für die Lackierungen in seinem eigenen Ordner. Eine Lackierung, die du unter `Skins` für ein neues Flugzeug hinzufügst, übernimmt dessen Farben nicht: Gib ihr eigene `MarkingTextColor` und `PlaneLetterColor`.
 
 ### Die Kennung der Lackierung { #the-skins-designation }
 

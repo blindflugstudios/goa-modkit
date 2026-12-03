@@ -86,6 +86,7 @@ Mods/
 | `BaseSkin` | no | The built-in skin your skin starts from. Its material is copied, and every texture your mod does not ship stays that skin's. Without it, the airplane's first skin is used (see [Airplane ids](#airplane-ids)). |
 | `HiddenMarkings` | no | The markings the game should not draw on your skin, because your texture already paints them. See [Hiding the game's markings](#hiding-the-games-markings). Without it, every marking is shown. |
 | `MarkingImages` | no | Pictures of your own for the roundels, the nose art and the fin flash. See [Your own marking images](#your-own-marking-images). |
+| `MarkingTextColor`, `PlaneLetterColor` | no | The colour of the squadron code and letter, and of the letter alone, e.g. `"#101010"`. See [Text colour](#text-colour). Without them, the colour of the airplane the skin is painted on. |
 | `Designation` | no | The designation every airplane painted in this skin gets, made up (`"#-"` for a number ahead of the cross) or fixed (`"1-"`). See [The skin's designation](#the-skins-designation). Without it, the airplane keeps the designation of its type. |
 | `SquadronCode`, `PlaneLetter`, `SerialNumber` | no | Fixed texts to show instead of the squadron code, airplane letter and serial number the game makes up. See [Your own squadron code, letter and serial number](#your-own-squadron-code-letter-and-serial-number). |
 
@@ -182,6 +183,29 @@ The game makes up a squadron code, an airplane letter and a serial number for ev
 | `SerialNumber` | The serial number, e.g. `P7350`. |
 
 Each key that is in the file replaces the game's text on both sides, for every airplane painted in this skin. A key you leave out keeps the game's own text, and `""` shows nothing. A text of yours shows even on an airplane that has no code or letter of its own, but not when `HiddenMarkings` hides that marking. Only what is drawn on the airplane changes: the designation and the serial number the game gives the airplane stay as they are in the menus and in the save. To change the designation itself, and have the game make up a number or letters for each airplane, use [`Designation`](#the-skins-designation). Use capital letters and digits: the game's lettering has no others, and a character it lacks is left out.
+
+### Text colour
+
+The squadron code and the letter take the text colour of the airplane your skin is painted on, or that your new airplane is based on: Sky on a Spitfire. On a pale airplane that is hard to read. Set your own colour as a hex colour, the way image programs write it (`#` and six digits for red, green and blue):
+
+```json
+{
+  "Skins": {
+    "JG26_Yellow": {
+      "Airplane": "Bf109",
+      "MarkingTextColor": "#101010",
+      "PlaneLetterColor": "#E8C800"
+    }
+  }
+}
+```
+
+| Key | What it colours |
+|---|---|
+| `MarkingTextColor` | The squadron code and the letter. |
+| `PlaneLetterColor` | The letter only, e.g. in the squadron colour, as on German codes. Without it, the letter takes `MarkingTextColor`. |
+
+A key you leave out keeps the game's colour. A value that is no colour is skipped, with a warning in the [log](#checking-the-log). The serial number keeps its own colour. A [new airplane](new-airplanes.md) takes both keys in its `Airplanes` entry too, for the skins in its own folder. A skin you add under `Skins` for a new airplane does not take that airplane's colours: give it `MarkingTextColor` and `PlaneLetterColor` of its own.
 
 ### The skin's designation
 
