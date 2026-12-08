@@ -15,7 +15,7 @@
       "Stats": {
         "Health": "90"
       },
-      "CrewSlots": [[0.45, 0.48]]
+      "CrewUISlotsAnchor": [[0.45, 0.48]]
     }
   }
 }

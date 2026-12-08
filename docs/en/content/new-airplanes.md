@@ -8,7 +8,7 @@ A mod can add a whole new airplane type: its own model, paint, name, stats and c
 A new paint scheme for an airplane the game already has is a skin, not a new airplane: see [Airplane skins](airplanes.md).
 
 !!! tip "Example mods"
-    `examples/airplane_captured_bf109` adds a captured Bf 109 fighter based on the Spitfire. `examples/airplane_captured_he111` adds a captured He 111 bomber based on the Stirling, with two propellers and a crew of five set through `Crew` and `CrewSlots`. Copy one into your `Mods/` folder to see a complete new airplane in the game.
+    `examples/airplane_captured_bf109` adds a captured Bf 109 fighter based on the Spitfire. `examples/airplane_captured_he111` adds a captured He 111 bomber based on the Stirling, with two propellers and a crew of five set through `Crew` and `CrewUISlotsAnchor`. Copy one into your `Mods/` folder to see a complete new airplane in the game.
 
 ## The airplane's folder
 
@@ -41,7 +41,8 @@ New airplanes go under `Airplanes` in the mod's `Airplanes/config.json`, the sam
       "Name": "Captured Bf 109",
       "FullName": "Messerschmitt Bf 109 E (captured)",
       "Stats": { "Health": "90" },
-      "CrewSlots": [[0.45, 0.48]]
+      "Crew": ["Pilot"],
+      "CrewUISlotsAnchor": [[0.45, 0.48]]
     }
   }
 }
@@ -53,8 +54,9 @@ New airplanes go under `Airplanes` in the mod's `Airplanes/config.json`, the sam
 | `Name` | no | The name the game shows. One text for all languages. Without it, the airplane's id is shown. |
 | `FullName`, `ShortName` | no | Longer and shorter name, shown in the order window and the crew window. Without them, `Name` is used. |
 | `Manufacturer`, `Armament`, `MaximumSpeed`, `Engine`, `Range`, `Ceiling`, `Dimensions` | no | The details the order window lists. Empty when left out. |
-| `Stats` | no | Stats that differ from the based-on airplane, keyed by the column names of the game's airplane table (`Health`, `Crew`, `Fuel Capacity`, ...). Values are text: `"Health": "90"`, `"Crew": "Pilot,Gunner"`. |
-| `CrewSlots` | no | Where each crew member's slot sits on the blueprint, in crew order, as `[x, y]` fractions of the drawing: `[0, 0]` is the bottom left corner, `[1, 1]` the top right. Slots you leave out are spread across the middle. |
+| `Stats` | no | Stats that differ from the based-on airplane, keyed by the column names of the game's airplane table (`Health`, `Fuel Capacity`, ...). Values are text: `"Health": "90"`. |
+| `Crew` | no | The crew roles, one entry per crew member: `["Pilot", "Gunner"]`. The roles are `Pilot`, `Gunner`, `Navigator`, `BombAimer`, `FlightEngineer` and `RadioOperator`. Without it the airplane has the based-on airplane's crew. A `Crew` entry under `Stats` is ignored. |
+| `CrewUISlotsAnchor` | no | Where each crew member's slot sits on the blueprint, in crew order, as `[x, y]` fractions of the drawing: `[0, 0]` is the bottom left corner, `[1, 1]` the top right. Slots you leave out are spread across the middle. |
 | `HiddenMarkings` | no | The markings the game should not draw on the airplane's own skins, because their textures already paint them, e.g. `["LeftText", "RightText"]`. Same names as for a skin, see [Hiding the game's markings](airplanes.md#hiding-the-games-markings). Without it, every marking that has a [marking point](#marking-points) is shown. |
 | `MarkingImages` | no | Pictures of your own for the airplane's roundels, nose art and fin flash, in the airplane's own folder. Same entries as for a skin, see [Your own marking images](airplanes.md#your-own-marking-images). |
 | `SquadronCode`, `PlaneLetter`, `SerialNumber` | no | Fixed texts to show on the airplane's own skins instead of the ones the game makes up. Same as for a skin, see [Your own squadron code, letter and serial number](airplanes.md#your-own-squadron-code-letter-and-serial-number). |
@@ -114,14 +116,14 @@ Every crew member sits on a seat node while the airplane flies, waits on the run
 5-Interaction-Gunner
 ```
 
-- **The number decides who sits where.** Seat `1` belongs to the first crew member in the airplane's `Crew` list, seat `2` to the second, and so on. The list is the based-on airplane's crew, or the one you set under `Stats` (`"Crew": "Pilot,BombAimer,Navigator,RadioOperator,Gunner"`). Number the seats in the same order as that list.
+- **The number decides who sits where.** Seat `1` belongs to the first crew member in the airplane's `Crew` list, seat `2` to the second, and so on. The list is the based-on airplane's crew, or the one you set with `Crew` (`"Crew": ["Pilot", "BombAimer", "Navigator", "RadioOperator", "Gunner"]`). Number the seats in the same order as that list.
 - **The role word is only for you.** The game does not read it: `3-Interaction-Navigator` is simply seat 3. Write the role that sits there, so the model stays readable.
 - **One seat per crew member.** With fewer seats than crew members, the crew members without a seat of their own are all put at one spot taken from the based-on airplane instead of sitting in the model. Extra seats are not used.
 - **Numbers count, gaps do not.** The seats are sorted by their number, so `1`, `2`, `5` work like `1`, `2`, `3`. A seat without a number comes after the numbered ones.
 - **Names to avoid.** Every node with `Interaction` in its name is a seat, except `Interaction-Paint` (the paint spot, see the table above) and names that contain `Main`. Do not use `Interaction` in the name of anything else.
 - **Facing.** Every crew member sits upright and faces the nose, whatever the seat's rotation. Only the seat's position counts.
 - **Tilting.** Put the seats under `Air-Pivot`, so the crew tilt with the airplane in flight.
-- **Crew window.** The crew window drawing places its slots through `CrewSlots`, in the same order as the seats (see [`config.json`](#configjson)).
+- **Crew window.** The crew window drawing places its slots through `CrewUISlotsAnchor`, in the same order as the seats (see [`config.json`](#configjson)).
 
 ## Wheel pivots
 
