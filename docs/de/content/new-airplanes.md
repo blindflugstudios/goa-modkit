@@ -8,7 +8,7 @@ Eine Mod kann einen ganz neuen Flugzeugtyp hinzufügen: mit eigenem Modell, eige
 Ein neuer Anstrich für ein Flugzeug, das es im Spiel schon gibt, ist eine Lackierung, kein neues Flugzeug: siehe [Flugzeug-Skins](airplanes.md).
 
 !!! tip "Beispiel-Mods"
-    `examples/airplane_captured_bf109` fügt einen erbeuteten Jäger Bf 109 hinzu, angelehnt an die Spitfire. `examples/airplane_captured_he111` fügt einen erbeuteten Bomber He 111 hinzu, angelehnt an die Stirling, mit zwei Propellern und einer fünfköpfigen Besatzung, die `Crew` und `CrewUISlotsAnchor` festlegen. Kopiere eine davon in deinen Ordner `Mods/`, um ein vollständiges neues Flugzeug im Spiel zu sehen.
+    `examples/airplane_captured_bf109` fügt einen erbeuteten Jäger Bf 109 hinzu, angelehnt an die Spitfire. `examples/airplane_captured_he111` fügt einen erbeuteten Bomber He 111 hinzu, angelehnt an die Stirling, mit zwei Propellern und einer fünfköpfigen Besatzung, die `Crew` und `CrewSlots` festlegen. Kopiere eine davon in deinen Ordner `Mods/`, um ein vollständiges neues Flugzeug im Spiel zu sehen.
 
 ## Der Ordner des Flugzeugs { #the-airplanes-folder }
 
@@ -41,8 +41,7 @@ Neue Flugzeuge stehen unter `Airplanes` in der `Airplanes/config.json` der Mod, 
       "Name": "Captured Bf 109",
       "FullName": "Messerschmitt Bf 109 E (captured)",
       "Stats": { "Health": "90" },
-      "Crew": ["Pilot"],
-      "CrewUISlotsAnchor": [[0.45, 0.48]]
+      "CrewSlots": [[0.45, 0.48]]
     }
   }
 }
@@ -54,9 +53,8 @@ Neue Flugzeuge stehen unter `Airplanes` in der `Airplanes/config.json` der Mod, 
 | `Name` | nein | Der Name, den das Spiel zeigt. Ein Text für alle Sprachen. Ohne ihn wird die Id des Flugzeugs gezeigt. |
 | `FullName`, `ShortName` | nein | Langer und kurzer Name, gezeigt im Bestell- und im Crew-Fenster. Ohne sie wird `Name` verwendet. |
 | `Manufacturer`, `Armament`, `MaximumSpeed`, `Engine`, `Range`, `Ceiling`, `Dimensions` | nein | Die Angaben, die das Bestellfenster auflistet. Ohne Angabe leer. |
-| `Stats` | nein | Werte, die vom Vorbild abweichen, mit den Spaltennamen der Flugzeugtabelle des Spiels als Schlüssel (`Health`, `Fuel Capacity`, ...). Die Werte sind Text: `"Health": "90"`. |
-| `Crew` | nein | Die Rollen der Besatzung, ein Eintrag pro Besatzungsmitglied: `["Pilot", "Gunner"]`. Die Rollen sind `Pilot`, `Gunner`, `Navigator`, `BombAimer`, `FlightEngineer` und `RadioOperator`. Ohne den Eintrag hat das Flugzeug die Besatzung des Vorbilds. Ein Eintrag `Crew` unter `Stats` wird ignoriert. |
-| `CrewUISlotsAnchor` | nein | Wo der Platz jedes Besatzungsmitglieds auf der Zeichnung liegt, in Besatzungsreihenfolge, als `[x, y]`-Anteile der Zeichnung: `[0, 0]` ist die Ecke unten links, `[1, 1]` die oben rechts. Plätze, die du weglässt, werden in der Mitte verteilt. |
+| `Stats` | nein | Werte, die vom Vorbild abweichen, mit den Spaltennamen der Flugzeugtabelle des Spiels als Schlüssel (`Health`, `Crew`, `Fuel Capacity`, ...). Die Werte sind Text: `"Health": "90"`, `"Crew": "Pilot,Gunner"`. |
+| `CrewSlots` | nein | Wo der Platz jedes Besatzungsmitglieds auf der Zeichnung liegt, in Besatzungsreihenfolge, als `[x, y]`-Anteile der Zeichnung: `[0, 0]` ist die Ecke unten links, `[1, 1]` die oben rechts. Plätze, die du weglässt, werden in der Mitte verteilt. |
 | `HiddenMarkings` | nein | Die Markierungen, die das Spiel auf den eigenen Lackierungen des Flugzeugs nicht zeichnen soll, weil ihre Texturen sie schon malen, z. B. `["LeftText", "RightText"]`. Dieselben Namen wie bei einer Lackierung, siehe [Markierungen des Spiels ausblenden](airplanes.md#hiding-the-games-markings). Ohne ihn wird jede Markierung gezeigt, die einen [Markierungspunkt](#marking-points) hat. |
 | `MarkingImages` | nein | Eigene Bilder für die Kokarden, die Nose-Art und den Seitenleitwerk-Streifen des Flugzeugs, im eigenen Ordner des Flugzeugs. Dieselben Einträge wie bei einer Lackierung, siehe [Eigene Markierungsbilder](airplanes.md#your-own-marking-images). |
 | `SquadronCode`, `PlaneLetter`, `SerialNumber` | nein | Feste Texte, die auf den eigenen Lackierungen des Flugzeugs statt der vom Spiel ausgedachten gezeigt werden. Wie bei einer Lackierung, siehe [Eigener Staffelcode, Buchstabe und eigene Seriennummer](airplanes.md#your-own-squadron-code-letter-and-serial-number). |
@@ -116,14 +114,14 @@ Jedes Besatzungsmitglied sitzt auf einem Sitzknoten, solange das Flugzeug fliegt
 5-Interaction-Gunner
 ```
 
-- **Die Nummer entscheidet, wer wo sitzt.** Sitz `1` gehört dem ersten Besatzungsmitglied in der Liste `Crew` des Flugzeugs, Sitz `2` dem zweiten und so weiter. Die Liste ist die Besatzung des Vorbilds oder die, die du mit `Crew` setzt (`"Crew": ["Pilot", "BombAimer", "Navigator", "RadioOperator", "Gunner"]`). Nummeriere die Sitze in derselben Reihenfolge wie diese Liste.
+- **Die Nummer entscheidet, wer wo sitzt.** Sitz `1` gehört dem ersten Besatzungsmitglied in der Liste `Crew` des Flugzeugs, Sitz `2` dem zweiten und so weiter. Die Liste ist die Besatzung des Vorbilds oder die, die du unter `Stats` setzt (`"Crew": "Pilot,BombAimer,Navigator,RadioOperator,Gunner"`). Nummeriere die Sitze in derselben Reihenfolge wie diese Liste.
 - **Das Rollenwort ist nur für dich.** Das Spiel liest es nicht: `3-Interaction-Navigator` ist einfach Sitz 3. Schreib die Rolle hin, die dort sitzt, damit das Modell lesbar bleibt.
 - **Ein Sitz pro Besatzungsmitglied.** Gibt es weniger Sitze als Besatzungsmitglieder, kommen alle ohne eigenen Sitz an eine einzige Stelle aus dem Vorbild, statt im Modell zu sitzen. Überzählige Sitze werden nicht benutzt.
 - **Die Nummern zählen, Lücken nicht.** Die Sitze werden nach ihrer Nummer sortiert, `1`, `2`, `5` wirken also wie `1`, `2`, `3`. Ein Sitz ohne Nummer kommt nach den nummerierten.
 - **Namen, die du meiden solltest.** Jeder Knoten mit `Interaction` im Namen ist ein Sitz, außer `Interaction-Paint` (die Stelle zum Lackieren, siehe Tabelle oben) und Namen, die `Main` enthalten. Verwende `Interaction` in keinem anderen Namen.
 - **Blickrichtung.** Jedes Besatzungsmitglied sitzt aufrecht und schaut zur Nase, egal wie der Sitz gedreht ist. Nur die Position des Sitzes zählt.
 - **Neigung.** Hänge die Sitze unter `Air-Pivot`, damit sich die Besatzung im Flug mit dem Flugzeug neigt.
-- **Crew-Fenster.** Die Zeichnung im Crew-Fenster setzt ihre Plätze über `CrewUISlotsAnchor`, in derselben Reihenfolge wie die Sitze (siehe [`config.json`](#configjson)).
+- **Crew-Fenster.** Die Zeichnung im Crew-Fenster setzt ihre Plätze über `CrewSlots`, in derselben Reihenfolge wie die Sitze (siehe [`config.json`](#configjson)).
 
 ## Rad-Pivots { #wheel-pivots }
 

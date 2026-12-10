@@ -41,9 +41,9 @@ The model has no effect points and no marking points yet. Its effects (wheel dus
 
 ## Based on and crew
 
-`"BasedOn": "stirling"` copies everything the mod does not ship from the Stirling: stats, crash animation, the airplane the scramble result shows and the serial number blocks. The mod changes two of them:
+`"BasedOn": "stirling"` copies everything the mod does not ship from the Stirling: stats, crash animation, the airplane the scramble result shows and the serial number blocks. Two stats are changed under `Stats`:
 
-- `"Health": "90"` under `Stats` - a little less than the Stirling's 100.
-- `"Crew": ["Pilot", "BombAimer", "Navigator", "RadioOperator", "Gunner"]` - five crew members instead of the Stirling's seven. The roles are `Pilot`, `Gunner`, `Navigator`, `BombAimer`, `FlightEngineer` and `RadioOperator`.
+- `"Health": "90"` - a little less than the Stirling's 100.
+- `"Crew": "Pilot,BombAimer,Navigator,RadioOperator,Gunner"` - five crew members instead of the Stirling's seven. The roles are `Pilot`, `Gunner`, `Navigator`, `BombAimer`, `FlightEngineer` and `RadioOperator`.
 
-`CrewUISlotsAnchor` places the five crew members on the crew window drawing, in the same order as `Crew`, as `[x, y]` fractions of the drawing with `[0, 0]` at the bottom left. The seats in the model follow the same order.
+`CrewSlots` places the five crew members on the crew window drawing, in the same order as `Crew`, as `[x, y]` fractions of the drawing with `[0, 0]` at the bottom left. The seats in the model follow the same order.
