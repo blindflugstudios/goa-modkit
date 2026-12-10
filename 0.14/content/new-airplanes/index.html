@@ -2699,7 +2699,7 @@
 <p>A new paint scheme for an airplane the game already has is a skin, not a new airplane: see <a href="../airplanes/">Airplane skins</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Example mods</p>
-<p><code>examples/airplane_captured_bf109</code> adds a captured Bf 109 fighter based on the Spitfire. <code>examples/airplane_captured_he111</code> adds a captured He 111 bomber based on the Stirling, with two propellers and a crew of five set through <code>Crew</code> and <code>CrewUISlotsAnchor</code>. Copy one into your <code>Mods/</code> folder to see a complete new airplane in the game.</p>
+<p><code>examples/airplane_captured_bf109</code> adds a captured Bf 109 fighter based on the Spitfire. <code>examples/airplane_captured_he111</code> adds a captured He 111 bomber based on the Stirling, with two propellers and a crew of five set through <code>Crew</code> and <code>CrewSlots</code>. Copy one into your <code>Mods/</code> folder to see a complete new airplane in the game.</p>
 </div>
 <h2 id="the-airplanes-folder">The airplane's folder</h2>
 <p>Every new airplane gets a folder inside the mod's <code>Airplanes/</code> folder, named after the airplane's id:</p>
@@ -2724,8 +2724,7 @@
 <span class="w">      </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Captured Bf 109"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"FullName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Messerschmitt Bf 109 E (captured)"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Health"</span><span class="p">:</span><span class="w"> </span><span class="s2">"90"</span><span class="w"> </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"Crew"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Pilot"</span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"CrewUISlotsAnchor"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="mf">0.48</span><span class="p">]]</span>
+<span class="w">      </span><span class="nt">"CrewSlots"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="mf">0.48</span><span class="p">]]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
@@ -2762,15 +2761,10 @@
 <tr>
 <td><code>Stats</code></td>
 <td>no</td>
-<td>Stats that differ from the based-on airplane, keyed by the column names of the game's airplane table (<code>Health</code>, <code>Fuel Capacity</code>, ...). Values are text: <code>"Health": "90"</code>.</td>
+<td>Stats that differ from the based-on airplane, keyed by the column names of the game's airplane table (<code>Health</code>, <code>Crew</code>, <code>Fuel Capacity</code>, ...). Values are text: <code>"Health": "90"</code>, <code>"Crew": "Pilot,Gunner"</code>.</td>
 </tr>
 <tr>
-<td><code>Crew</code></td>
-<td>no</td>
-<td>The crew roles, one entry per crew member: <code>["Pilot", "Gunner"]</code>. The roles are <code>Pilot</code>, <code>Gunner</code>, <code>Navigator</code>, <code>BombAimer</code>, <code>FlightEngineer</code> and <code>RadioOperator</code>. Without it the airplane has the based-on airplane's crew. A <code>Crew</code> entry under <code>Stats</code> is ignored.</td>
-</tr>
-<tr>
-<td><code>CrewUISlotsAnchor</code></td>
+<td><code>CrewSlots</code></td>
 <td>no</td>
 <td>Where each crew member's slot sits on the blueprint, in crew order, as <code>[x, y]</code> fractions of the drawing: <code>[0, 0]</code> is the bottom left corner, <code>[1, 1]</code> the top right. Slots you leave out are spread across the middle.</td>
 </tr>
@@ -2920,14 +2914,14 @@
 5-Interaction-Gunner
 </code></pre></div>
 <ul>
-<li><strong>The number decides who sits where.</strong> Seat <code>1</code> belongs to the first crew member in the airplane's <code>Crew</code> list, seat <code>2</code> to the second, and so on. The list is the based-on airplane's crew, or the one you set with <code>Crew</code> (<code>"Crew": ["Pilot", "BombAimer", "Navigator", "RadioOperator", "Gunner"]</code>). Number the seats in the same order as that list.</li>
+<li><strong>The number decides who sits where.</strong> Seat <code>1</code> belongs to the first crew member in the airplane's <code>Crew</code> list, seat <code>2</code> to the second, and so on. The list is the based-on airplane's crew, or the one you set under <code>Stats</code> (<code>"Crew": "Pilot,BombAimer,Navigator,RadioOperator,Gunner"</code>). Number the seats in the same order as that list.</li>
 <li><strong>The role word is only for you.</strong> The game does not read it: <code>3-Interaction-Navigator</code> is simply seat 3. Write the role that sits there, so the model stays readable.</li>
 <li><strong>One seat per crew member.</strong> With fewer seats than crew members, the crew members without a seat of their own are all put at one spot taken from the based-on airplane instead of sitting in the model. Extra seats are not used.</li>
 <li><strong>Numbers count, gaps do not.</strong> The seats are sorted by their number, so <code>1</code>, <code>2</code>, <code>5</code> work like <code>1</code>, <code>2</code>, <code>3</code>. A seat without a number comes after the numbered ones.</li>
 <li><strong>Names to avoid.</strong> Every node with <code>Interaction</code> in its name is a seat, except <code>Interaction-Paint</code> (the paint spot, see the table above) and names that contain <code>Main</code>. Do not use <code>Interaction</code> in the name of anything else.</li>
 <li><strong>Facing.</strong> Every crew member sits upright and faces the nose, whatever the seat's rotation. Only the seat's position counts.</li>
 <li><strong>Tilting.</strong> Put the seats under <code>Air-Pivot</code>, so the crew tilt with the airplane in flight.</li>
-<li><strong>Crew window.</strong> The crew window drawing places its slots through <code>CrewUISlotsAnchor</code>, in the same order as the seats (see <a href="#configjson"><code>config.json</code></a>).</li>
+<li><strong>Crew window.</strong> The crew window drawing places its slots through <code>CrewSlots</code>, in the same order as the seats (see <a href="#configjson"><code>config.json</code></a>).</li>
 </ul>
 <h2 id="wheel-pivots">Wheel pivots</h2>
 <p>Every wheel rolls while the airplane moves on the ground: taxiing, the take-off and landing roll, being pushed by the crew. Give each wheel a pivot node of its own, with only the wheel under it:</p>

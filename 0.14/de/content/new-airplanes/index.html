@@ -2699,7 +2699,7 @@
 <p>Ein neuer Anstrich für ein Flugzeug, das es im Spiel schon gibt, ist eine Lackierung, kein neues Flugzeug: siehe <a href="../airplanes/">Flugzeug-Skins</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Beispiel-Mods</p>
-<p><code>examples/airplane_captured_bf109</code> fügt einen erbeuteten Jäger Bf 109 hinzu, angelehnt an die Spitfire. <code>examples/airplane_captured_he111</code> fügt einen erbeuteten Bomber He 111 hinzu, angelehnt an die Stirling, mit zwei Propellern und einer fünfköpfigen Besatzung, die <code>Crew</code> und <code>CrewUISlotsAnchor</code> festlegen. Kopiere eine davon in deinen Ordner <code>Mods/</code>, um ein vollständiges neues Flugzeug im Spiel zu sehen.</p>
+<p><code>examples/airplane_captured_bf109</code> fügt einen erbeuteten Jäger Bf 109 hinzu, angelehnt an die Spitfire. <code>examples/airplane_captured_he111</code> fügt einen erbeuteten Bomber He 111 hinzu, angelehnt an die Stirling, mit zwei Propellern und einer fünfköpfigen Besatzung, die <code>Crew</code> und <code>CrewSlots</code> festlegen. Kopiere eine davon in deinen Ordner <code>Mods/</code>, um ein vollständiges neues Flugzeug im Spiel zu sehen.</p>
 </div>
 <h2 id="the-airplanes-folder">Der Ordner des Flugzeugs</h2>
 <p>Jedes neue Flugzeug bekommt im Ordner <code>Airplanes/</code> der Mod einen Ordner, der nach der Id des Flugzeugs heißt:</p>
@@ -2724,8 +2724,7 @@
 <span class="w">      </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Captured Bf 109"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"FullName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Messerschmitt Bf 109 E (captured)"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"Stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Health"</span><span class="p">:</span><span class="w"> </span><span class="s2">"90"</span><span class="w"> </span><span class="p">},</span>
-<span class="w">      </span><span class="nt">"Crew"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Pilot"</span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"CrewUISlotsAnchor"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="mf">0.48</span><span class="p">]]</span>
+<span class="w">      </span><span class="nt">"CrewSlots"</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="mf">0.48</span><span class="p">]]</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
@@ -2762,15 +2761,10 @@
 <tr>
 <td><code>Stats</code></td>
 <td>nein</td>
-<td>Werte, die vom Vorbild abweichen, mit den Spaltennamen der Flugzeugtabelle des Spiels als Schlüssel (<code>Health</code>, <code>Fuel Capacity</code>, ...). Die Werte sind Text: <code>"Health": "90"</code>.</td>
+<td>Werte, die vom Vorbild abweichen, mit den Spaltennamen der Flugzeugtabelle des Spiels als Schlüssel (<code>Health</code>, <code>Crew</code>, <code>Fuel Capacity</code>, ...). Die Werte sind Text: <code>"Health": "90"</code>, <code>"Crew": "Pilot,Gunner"</code>.</td>
 </tr>
 <tr>
-<td><code>Crew</code></td>
-<td>nein</td>
-<td>Die Rollen der Besatzung, ein Eintrag pro Besatzungsmitglied: <code>["Pilot", "Gunner"]</code>. Die Rollen sind <code>Pilot</code>, <code>Gunner</code>, <code>Navigator</code>, <code>BombAimer</code>, <code>FlightEngineer</code> und <code>RadioOperator</code>. Ohne den Eintrag hat das Flugzeug die Besatzung des Vorbilds. Ein Eintrag <code>Crew</code> unter <code>Stats</code> wird ignoriert.</td>
-</tr>
-<tr>
-<td><code>CrewUISlotsAnchor</code></td>
+<td><code>CrewSlots</code></td>
 <td>nein</td>
 <td>Wo der Platz jedes Besatzungsmitglieds auf der Zeichnung liegt, in Besatzungsreihenfolge, als <code>[x, y]</code>-Anteile der Zeichnung: <code>[0, 0]</code> ist die Ecke unten links, <code>[1, 1]</code> die oben rechts. Plätze, die du weglässt, werden in der Mitte verteilt.</td>
 </tr>
@@ -2920,14 +2914,14 @@
 5-Interaction-Gunner
 </code></pre></div>
 <ul>
-<li><strong>Die Nummer entscheidet, wer wo sitzt.</strong> Sitz <code>1</code> gehört dem ersten Besatzungsmitglied in der Liste <code>Crew</code> des Flugzeugs, Sitz <code>2</code> dem zweiten und so weiter. Die Liste ist die Besatzung des Vorbilds oder die, die du mit <code>Crew</code> setzt (<code>"Crew": ["Pilot", "BombAimer", "Navigator", "RadioOperator", "Gunner"]</code>). Nummeriere die Sitze in derselben Reihenfolge wie diese Liste.</li>
+<li><strong>Die Nummer entscheidet, wer wo sitzt.</strong> Sitz <code>1</code> gehört dem ersten Besatzungsmitglied in der Liste <code>Crew</code> des Flugzeugs, Sitz <code>2</code> dem zweiten und so weiter. Die Liste ist die Besatzung des Vorbilds oder die, die du unter <code>Stats</code> setzt (<code>"Crew": "Pilot,BombAimer,Navigator,RadioOperator,Gunner"</code>). Nummeriere die Sitze in derselben Reihenfolge wie diese Liste.</li>
 <li><strong>Das Rollenwort ist nur für dich.</strong> Das Spiel liest es nicht: <code>3-Interaction-Navigator</code> ist einfach Sitz 3. Schreib die Rolle hin, die dort sitzt, damit das Modell lesbar bleibt.</li>
 <li><strong>Ein Sitz pro Besatzungsmitglied.</strong> Gibt es weniger Sitze als Besatzungsmitglieder, kommen alle ohne eigenen Sitz an eine einzige Stelle aus dem Vorbild, statt im Modell zu sitzen. Überzählige Sitze werden nicht benutzt.</li>
 <li><strong>Die Nummern zählen, Lücken nicht.</strong> Die Sitze werden nach ihrer Nummer sortiert, <code>1</code>, <code>2</code>, <code>5</code> wirken also wie <code>1</code>, <code>2</code>, <code>3</code>. Ein Sitz ohne Nummer kommt nach den nummerierten.</li>
 <li><strong>Namen, die du meiden solltest.</strong> Jeder Knoten mit <code>Interaction</code> im Namen ist ein Sitz, außer <code>Interaction-Paint</code> (die Stelle zum Lackieren, siehe Tabelle oben) und Namen, die <code>Main</code> enthalten. Verwende <code>Interaction</code> in keinem anderen Namen.</li>
 <li><strong>Blickrichtung.</strong> Jedes Besatzungsmitglied sitzt aufrecht und schaut zur Nase, egal wie der Sitz gedreht ist. Nur die Position des Sitzes zählt.</li>
 <li><strong>Neigung.</strong> Hänge die Sitze unter <code>Air-Pivot</code>, damit sich die Besatzung im Flug mit dem Flugzeug neigt.</li>
-<li><strong>Crew-Fenster.</strong> Die Zeichnung im Crew-Fenster setzt ihre Plätze über <code>CrewUISlotsAnchor</code>, in derselben Reihenfolge wie die Sitze (siehe <a href="#configjson"><code>config.json</code></a>).</li>
+<li><strong>Crew-Fenster.</strong> Die Zeichnung im Crew-Fenster setzt ihre Plätze über <code>CrewSlots</code>, in derselben Reihenfolge wie die Sitze (siehe <a href="#configjson"><code>config.json</code></a>).</li>
 </ul>
 <h2 id="wheel-pivots">Rad-Pivots</h2>
 <p>Jedes Rad rollt, solange sich das Flugzeug am Boden bewegt: beim Rollen zur Piste, beim Start- und Landelauf und wenn die Crew es schiebt. Gib jedem Rad einen eigenen Pivot-Knoten, unter dem nur das Rad hängt:</p>
